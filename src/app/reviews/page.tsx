@@ -1,9 +1,6 @@
-// Reviews: every client testimonial in one place, with headline proof points.
+// Reviews: sample quotes grouped by what homeowners worry about.
 import type { Metadata } from "next";
 import ParallaxPageHeader from "@/components/ParallaxPageHeader";
-import Section from "@/components/Section";
-import Reveal from "@/components/Reveal";
-import { TestimonialCard } from "@/components/Testimonials";
 import CTASection from "@/components/CTASection";
 import { testimonials } from "@/lib/testimonials";
 import { basePath, site } from "@/lib/site";
@@ -15,6 +12,14 @@ export const metadata: Metadata = {
   alternates: { canonical: `${site.url}/reviews/` },
 };
 
+// Grouped by what people ask us about first, so a reader can skip to their own worry.
+const topics = [
+  { title: "On the money", names: ["Tom W.", "Priya and Dev S.", "Diane R."] },
+  { title: "On the dates", names: ["Marco D.", "James K.", "Sarah and Mark T."] },
+  { title: "On the crew", names: ["Kelly B.", "Rob and Lisa N."] },
+  { title: "On the work", names: ["The Halloran Family", "Angela M."] },
+];
+
 export default function ReviewsPage() {
   return (
     <>
@@ -25,18 +30,35 @@ export default function ReviewsPage() {
         imageAlt="Finished modern home on a landscaped lot"
       />
 
-      <Section tone="linen">
-        <ul className="grid gap-6 md:grid-cols-2">
-          {testimonials.map((t, i) => (
-            <Reveal as="li" key={t.name} delay={(i % 2) * 0.08}>
-              <TestimonialCard testimonial={t} tone="white" />
-            </Reveal>
+      <div className="bg-background">
+        <div className="mx-auto max-w-content px-4 py-16 md:py-24">
+          {topics.map((topic) => (
+            <section key={topic.title} className="grid gap-x-14 gap-y-8 border-t-2 border-primary py-12 first:pt-10 md:py-16 lg:grid-cols-[1fr_2fr]">
+              <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">{topic.title}</h2>
+              <ul className="space-y-12">
+                {topic.names.map((name, i) => {
+                  const t = testimonials.find((x) => x.name === name)!;
+                  return (
+                    <li key={name}>
+                      <figure>
+                        <blockquote className={i === 0 ? "font-display text-2xl font-semibold leading-snug text-primary md:text-3xl" : "max-w-[60ch] text-lg leading-relaxed text-ink"}>
+                          &ldquo;{t.quote}&rdquo;
+                        </blockquote>
+                        <figcaption className="mt-4 text-ink-soft">
+                          <span className="font-semibold text-primary">{t.name}</span>{t.name.endsWith(".") ? "" : "."} Sample quote, {t.project.toLowerCase()} in {t.location}.
+                        </figcaption>
+                      </figure>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           ))}
-        </ul>
-      </Section>
+        </div>
+      </div>
 
       <CTASection
-        title="Become our next review"
+        title="Ask us the hard questions"
         intro="Start with a free site visit and a written estimate. No pressure, no obligation."
       />
     </>

@@ -31,7 +31,7 @@ export default function ServiceBuild({ slug, title, intro }: { slug: string; tit
             <p className="mt-4 max-w-md text-base leading-relaxed text-ink md:text-lg">{intro}</p>
             <Button href="/contact" variant="primary" className="mt-6">Get a written estimate</Button>
           </div>
-          <p className="mr-20 max-w-sm border-l-4 border-rust bg-white px-4 py-3 text-ink lg:mr-0">{note}</p>
+          <p className="mr-20 max-w-sm bg-white px-4 py-3 text-ink lg:mr-0">{note}</p>
         </div>
       </div>
     </section>

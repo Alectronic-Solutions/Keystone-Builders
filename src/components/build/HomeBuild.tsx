@@ -39,7 +39,7 @@ export default function HomeBuild() {
               <Button href="/projects" variant="outline" className="max-sm:hidden">See our work</Button>
             </div>
           </div>
-          <div className="mr-16 border-l-4 border-rust bg-white p-4 sm:mr-0 sm:w-[24rem] lg:p-6">
+          <div className="mr-16 bg-white p-4 sm:mr-0 sm:w-[24rem] lg:p-6">
             <p className="flex items-baseline justify-between gap-4 text-primary">
               <span className="font-semibold">{newHomeDraws[step].stage}</span>
               <span className="whitespace-nowrap text-ink-soft">Month {newHomeDraws[step].month}</span>

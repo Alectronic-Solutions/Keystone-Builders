@@ -1,4 +1,4 @@
-// Projects page: the full portfolio grid of case studies.
+// Projects page: two large jobs lead, the rest sit in pairs between them.
 import type { Metadata } from "next";
 import { basePath, site } from "@/lib/site";
 import ParallaxPageHeader from "@/components/ParallaxPageHeader";
@@ -28,13 +28,13 @@ export default function ProjectsPage() {
 
       <div className="bg-background">
         <div className="mx-auto max-w-content px-4 py-16 md:py-24">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-10 gap-y-14 md:grid-cols-2 md:gap-y-20">
             {projects.map((project, i) => (
-              <Reveal key={project.slug} delay={(i % 3) * 0.08} className="h-full">
-                <ProjectCard project={project} />
+              <Reveal as="li" key={project.slug} className={i % 5 === 0 ? "md:col-span-2" : ""}>
+                <ProjectCard project={project} wide={i % 5 === 0} />
               </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
 

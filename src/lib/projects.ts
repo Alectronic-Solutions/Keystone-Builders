@@ -103,7 +103,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mount-lebanon-master-suite",
-    title: "Mount Lebanon Master Suite Addition",
+    title: "Mount Lebanon Primary Suite Addition",
     category: "Additions",
     location: "Mount Lebanon",
     squareFootage: "600 sq ft",

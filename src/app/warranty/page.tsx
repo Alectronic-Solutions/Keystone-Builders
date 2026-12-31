@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import ParallaxPageHeader from "@/components/ParallaxPageHeader";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
-import Reveal from "@/components/Reveal";
 import CTASection from "@/components/CTASection";
 import { basePath, site } from "@/lib/site";
 
@@ -48,50 +47,46 @@ export default function WarrantyPage() {
       />
 
       <Section tone="linen">
-        <div className="grid gap-8 lg:grid-cols-2">
-          <Reveal className="bg-white p-6 md:py-8">
-            <h2 className="font-display text-2xl font-bold text-primary">What is covered</h2>
-            <ul className="mt-6 space-y-3">
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <div>
+            <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">We come back for</h2>
+            <ul className="mt-6 border-t-2 border-primary">
               {covered.map((c) => (
-                <li key={c} className="flex gap-3 text-base text-ink">
-                  <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-primary">&#10003;</span>
-                  {c}
-                </li>
+                <li key={c} className="border-b border-primary/20 py-4 text-lg text-ink">{c}</li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal delay={0.1} className="bg-white p-6 md:py-8">
-            <h2 className="font-display text-2xl font-bold text-primary">What is not covered</h2>
-            <ul className="mt-6 space-y-3">
+          </div>
+          <div>
+            <h2 className="font-display text-2xl font-bold text-primary md:pt-2">What it does not cover</h2>
+            <ul className="mt-6 border-t border-primary/40">
               {notCovered.map((c) => (
-                <li key={c} className="flex gap-3 text-base text-ink-soft">
-                  <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-ink-soft" />
-                  {c}
-                </li>
+                <li key={c} className="border-b border-primary/20 py-3.5 text-ink-soft">{c}</li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </Section>
 
       <Section tone="white">
-        <SectionHeading title="How to request warranty service" />
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
-          {claimSteps.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={i * 0.08} className="rounded bg-background p-6 ring-1 ring-primary/10">
-              <p className="font-display text-3xl font-bold text-rust">{i + 1}</p>
-              <h3 className="mt-2 font-display text-xl font-bold text-primary">{step.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-ink-soft">{step.body}</p>
-            </Reveal>
-          ))}
-        </ol>
-        <Reveal className="mt-10 max-w-3xl">
-          <p className="text-base leading-relaxed text-ink-soft">
-            Manufacturer warranties on windows, roofing, fixtures, and appliances are passed through to you in writing at
-            project close. Many of them run 10 years or longer, and we help you register products so that coverage is in
-            your name from day one.
-          </p>
-        </Reveal>
+        <div className="grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <SectionHeading title="If something is not right" />
+            <p className="mt-6 leading-relaxed text-ink-soft">
+              Windows, roofing, fixtures and appliances also carry their own makers&apos; warranties. We hand you those papers at the final walkthrough and help you register them in your name.
+            </p>
+          </div>
+          <ol className="border-t-2 border-primary">
+            {claimSteps.map((step, i) => (
+              <li key={step.title} className="grid grid-cols-[3rem_1fr] border-b border-primary/20 py-6">
+                <span aria-hidden="true" className="font-display text-3xl font-bold leading-none text-rust">{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-primary md:text-2xl">{step.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-soft">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Section>
 
       <CTASection

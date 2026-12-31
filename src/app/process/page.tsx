@@ -53,7 +53,7 @@ export default function ProcessPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 border-l-4 border-rust bg-white px-4 py-3 text-base text-primary">
+                  <p className="mt-6 bg-white px-4 py-3 text-base text-primary">
                     <span className="font-semibold">You receive: </span>
                     {step.deliverable}
                   </p>

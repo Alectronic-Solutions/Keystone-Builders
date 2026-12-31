@@ -6,7 +6,7 @@ const TERMS: Record<string, [string, string]> = {
   "new-home-construction": ["9 to 14 months", "$650K to $2M+"],
   remodeling: ["6 to 16 weeks", "$45K to $250K+"],
   additions: ["4 to 7 months", "$150K to $500K+"],
-  commercial: ["8 to 16 weeks", "$250K to $3M+"],
+  commercial: ["2 to 6 months", "$250K to $3M+"],
 };
 
 export default function ServiceList() {

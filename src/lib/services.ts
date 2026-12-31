@@ -203,7 +203,7 @@ export const services: Service[] = [
       { title: "Closeout and turnover", body: "Punch lists, as-built documents, and warranties delivered in one package." },
     ],
     facts: [
-      { label: "Build-outs", value: "8 to 16 weeks" },
+      { label: "Build-outs", value: "2 to 6 months" },
       { label: "Typical investment", value: "$250K to $3M+" },
       { label: "Reporting", value: "Weekly schedule updates" },
       { label: "Warranty", value: "2-year workmanship" },
