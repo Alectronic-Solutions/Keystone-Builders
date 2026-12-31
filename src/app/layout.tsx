@@ -103,7 +103,7 @@ export default function RootLayout({
             greeting="Ask about costs, timelines, payments or whether we work in your town."
             starters={["What does a kitchen remodel cost?", "When do I pay?", "Do you work in Cranberry Township?"]}
             base={basePath}
-            pages={{ "/contact/": "Get an estimate", "/services/": "Services", "/financing/": "Financing", "/areas/": "Areas we serve", "/faq/": "Questions", "/warranty/": "Warranty", "/process/": "Process" }}
+            pages={{ "/contact": "the estimate form", "/services": "the Services page", "/financing": "the Financing page", "/areas": "the list of areas we serve", "/faq": "the Questions page", "/warranty": "the Warranty page", "/process": "the Process page", "/projects": "the Projects page" }}
             theme={{ "--chat-main": "#8b3a2a", "--chat-on-main": "#ffffff", "--chat-paper": "#eef1f2", "--chat-card": "#ffffff", "--chat-ink": "#1c2b3a", "--chat-line": "#c5cdd2", "--chat-radius": "4px", "--chat-font": "var(--font-sans), sans-serif", "--chat-head-font": "var(--font-display), serif", "--chat-lift": "0px" }}
           />
         </MotionProvider>
