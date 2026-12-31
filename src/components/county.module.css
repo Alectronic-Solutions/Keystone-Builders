@@ -1,4 +1,4 @@
-.box { --p: 1; position: relative; aspect-ratio: 480 / 400; perspective: 1100px; }
+.box { --p: 1; position: relative; aspect-ratio: 480 / 400; overflow-x: clip; perspective: 1100px; }
 .map { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(var(--p) * 46deg)) rotateZ(calc(var(--p) * -14deg)); }
 .county { --k: clamp(0, var(--p) * 2.2 - var(--i) * 0.28, 1); position: absolute; inset: 0; transform-style: preserve-3d; }
 .sheet { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--font-sans); overflow: visible; }
