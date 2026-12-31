@@ -47,25 +47,6 @@ export default function EstimateForm() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="est-name" className={labelBase}>Name<Required /></label>
-            <input id="est-name" name="name" type="text" required autoComplete="name"
-              className={inputBase} placeholder="Jane Smith" />
-          </div>
-          <div>
-            <label htmlFor="est-phone" className={labelBase}>Phone<Required /></label>
-            <input id="est-phone" name="phone" type="tel" required autoComplete="tel"
-              className={inputBase} placeholder="(412) 555-0123" />
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="est-email" className={labelBase}>Email<Required /></label>
-          <input id="est-email" name="email" type="email" required autoComplete="email"
-            className={inputBase} placeholder="jane@example.com" />
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
             <label htmlFor="est-type" className={labelBase}>Project type<Required /></label>
             <select id="est-type" name="project_type" required className={inputBase} defaultValue="">
               <option value="" disabled>Select a type</option>
@@ -108,13 +89,32 @@ export default function EstimateForm() {
             placeholder="Tell us about your project, your goals, and the neighborhood or address." />
         </div>
 
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="est-name" className={labelBase}>Name<Required /></label>
+            <input id="est-name" name="name" type="text" required autoComplete="name"
+              className={inputBase} placeholder="Jane Smith" />
+          </div>
+          <div>
+            <label htmlFor="est-phone" className={labelBase}>Phone<Required /></label>
+            <input id="est-phone" name="phone" type="tel" required autoComplete="tel"
+              className={inputBase} placeholder="(412) 555-0123" />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="est-email" className={labelBase}>Email<Required /></label>
+          <input id="est-email" name="email" type="email" required autoComplete="email"
+            className={inputBase} placeholder="jane@example.com" />
+        </div>
+
         <button
           type="submit"
           disabled={submitting}
           className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-accent px-6 text-base font-semibold text-primary disabled:opacity-70 sm:w-auto"
         >
           <span className="relative z-[1]">
-            {submitting ? "Sending..." : "Request My Free Estimate"}
+            {submitting ? "Sending..." : "Request my free estimate"}
           </span>
         </button>
 
