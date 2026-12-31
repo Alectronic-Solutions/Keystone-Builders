@@ -1,6 +1,7 @@
 /*
   Plays a rendered 3D scene by position instead of by time. The pictures were made in Blender, one per step.
-  `to(0..count-1)` glides to a picture (any number when it wraps around, like a turning thing). In-between positions mix the two nearest, so movement stays smooth.
+  `to(0..count-1)` glides to a picture (any number when it wraps around, like a turning thing). In-between positions mix the two nearest, so movement stays smooth,
+  and once the page holds still it settles on one whole picture, so nothing is ever left doubled.
   The first picture is an ordinary <img> under the canvas, so the page looks right before this runs.
   The rest load after the page has finished, coarse steps first. Reduced motion and data saver only fetch
   the pictures that are asked for.
@@ -18,6 +19,8 @@ export function framePlayer(canvas: HTMLCanvasElement, url: (n: number) => strin
   let at = -1
   let goal = 0
   let raf = 0
+  let rest = 0
+  let ease = glide
   let drawn = ''
   let last = 0
   let dead = false
@@ -71,10 +74,11 @@ export function framePlayer(canvas: HTMLCanvasElement, url: (n: number) => strin
     if (mix && got[Math.round(goal)]) mix = null
     if (mix) return
     const d = goal - at
-    at = still || (at < 0 && !wrap) || Math.abs(d) < 0.02 ? goal : at + d * glide
+    at = still || (at < 0 && !wrap) || Math.abs(d) < 0.02 ? goal : at + d * ease
     let a = Math.floor(at)
     let b = Math.ceil(at)
-    let t = at - a
+    /** Mostly one picture or the other, with a short mix between them. */
+    let t = Math.max(0, Math.min(1, (at - a - 0.25) * 2))
     if (!got[id(a)] || !got[id(b)]) { a = b = near(Math.round(at)); t = 0 }
     if (a >= 0) paint(a, b, t)
     if (at !== goal) wake()
@@ -92,13 +96,17 @@ export function framePlayer(canvas: HTMLCanvasElement, url: (n: number) => strin
 
   return {
     to(n, jump) {
+      clearTimeout(rest)
+      ease = glide
       goal = still ? Math.round(n) : n
       if (!wrap) goal = Math.max(0, Math.min(count - 1, goal))
       if (jump || !drawn) at = goal
       if (lean) { load(Math.floor(goal)); load(Math.ceil(goal)) }
       if (jump) { cancelAnimationFrame(raf); draw() } else wake()
+      rest = window.setTimeout(() => { goal = Math.round(goal); ease = Math.max(glide, 0.35); wake() }, 90)
     },
     swap(n) {
+      clearTimeout(rest)
       goal = Math.max(0, Math.min(count - 1, Math.round(n)))
       if (last !== goal) mix = { from: last, at: 0 }
       load(goal)
@@ -108,6 +116,6 @@ export function framePlayer(canvas: HTMLCanvasElement, url: (n: number) => strin
       range = [from, to]
       if (began && !lean) loadAll(from, to)
     },
-    stop() { dead = true; cancelAnimationFrame(raf); window.removeEventListener('load', begin) },
+    stop() { dead = true; clearTimeout(rest); cancelAnimationFrame(raf); window.removeEventListener('load', begin) },
   }
 }

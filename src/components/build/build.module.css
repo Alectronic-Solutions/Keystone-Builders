@@ -1,62 +1,12 @@
-/* The 3D buildings. Only transform and opacity move, plus the brick, which rises course by course. */
-.scene { position: absolute; inset: 0; perspective: 1900px; perspective-origin: 50% 30%; overflow: hidden; }
-.world { position: absolute; left: 50%; top: var(--top, 62%); width: 0; height: 0; transform-style: preserve-3d; transform: scale3d(var(--fit, 1), var(--fit, 1), var(--fit, 1)) rotateX(-20deg) rotateY(calc(-50deg + var(--p) * var(--turn, 24deg))); }
-.group { position: absolute; transform-style: preserve-3d; transform: translateY(calc((1 - var(--k, 1)) * var(--from, 0px))); --o: clamp(0, var(--k, 1) * 4, 1); }
-.lift { --up: calc(clamp(0, (var(--p) - 0.06) / 0.16, 1) * -230px + clamp(0, (var(--p) - 0.74) / 0.18, 1) * 120px); transform: translateY(var(--up)); }
-.face { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: var(--o, 1); font-style: normal; }
-.shade::after { content: ""; position: absolute; inset: 0; background: #0d1822; opacity: 0.24; }
-.rise { clip-path: inset(calc((1 - var(--k, 1)) * 100%) 0 0 0); }
-
-.outline { position: absolute; transform-style: preserve-3d; --o: clamp(0, 1 - (var(--p) - 0.24) / 0.1, 1); }
-.ghost { box-sizing: border-box; border: 2.5px dashed #1c2b3a; background: #ffffff2e; }
-.dirt { background: repeating-linear-gradient(8deg, #0000 0 22px, #6d563c55 22px 24px), #a58a67; }
-.earth { background: linear-gradient(#0000 40%, #3c2e2266), repeating-linear-gradient(3deg, #0000 0 18px, #5a433055 18px 21px), #83684b; }
-.lawn { background: repeating-linear-gradient(90deg, #7d9b56 0 32px, #87a55e 32px 64px); }
-.concrete { background: linear-gradient(90deg, #0000 calc(100% - 1px), #8f979d 0) 0 0 / 60px 100%, #bcc3c7; }
-.deck { background: repeating-linear-gradient(90deg, #d3ad77 0 38px, #b98f58 38px 40px); }
-.studs { background: linear-gradient(#cf9f5f 0 7px, #0000 7px calc(100% - 7px), #cf9f5f 0), repeating-linear-gradient(90deg, #d9ac6d 0 6px, #0000 6px 23.4px); box-shadow: inset 0 0 0 5px #c4924f; }
-.studs::after { display: none; }
-.opening { clip-path: polygon(0 0, 100% 0, 100% 100%, 57.5% 100%, 57.5% 28%, 42.5% 28%, 42.5% 100%, 0 100%); }
-.rafters { background: repeating-linear-gradient(90deg, #d9ac6d 0 7px, #0000 7px 31.2px), linear-gradient(#b98246 0 8px, #0000 8px calc(100% - 8px), #b98246 0); }
-.shingle { background: repeating-linear-gradient(#0000 0 11px, #18222b 11px 12.5px), repeating-linear-gradient(90deg, #35434f 0 14px, #3d4c59 14px 30px, #323f4a 30px 41px); backface-visibility: visible; }
-.siding { background: repeating-linear-gradient(#e7e3da 0 10px, #c3beb2 10px 11.5px); }
-.brick { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='20'%3E%3Cpath fill='%23c9b6a6' d='M0 0h32v20H0z'/%3E%3Cpath fill='%238f3f2d' d='M1 1h14v8H1z'/%3E%3Cpath fill='%239d4a35' d='M17 1h14v8H17z'/%3E%3Cpath fill='%23a4513b' d='M0 11h7v8H0zM25 11h7v8h-7z'/%3E%3Cpath fill='%23863828' d='M9 11h14v8H9z'/%3E%3C/svg%3E") 0 100% / 24px 15px; }
-.window { background: linear-gradient(#0000 47%, #f7f6f2 47% 53%, #0000 53%), linear-gradient(90deg, #0000 47%, #f7f6f2 47% 53%, #0000 53%), linear-gradient(150deg, #ffe2a0, #f2b95c); border: 5px solid #f7f6f2; }
-.window::after { display: none; }
-.door { background: radial-gradient(circle at 84% 54%, #e8c988 0 3px, #0000 3.5px), linear-gradient(#0000 8%, #14202b 8% 10%, #0000 10%), #1c2b3a; border: 5px solid #f7f6f2; border-bottom: 0; }
-.hedge { background: radial-gradient(circle at 30% 30%, #5f7f43 0 5px, #0000 6px) 0 0 / 16px 14px, #4c6b35; border-radius: 9px; }
-
-.lino { background: repeating-conic-gradient(#c9bd9b 0 25%, #ddd3b4 0 50%) 0 0 / 56px 56px; }
-.oldwall { background: repeating-linear-gradient(90deg, #d9c79a 0 18px, #d2be8d 18px 20px); }
-.oldcab { background: linear-gradient(90deg, #0000 calc(100% - 2px), #6d4a24 0) 0 0 / 40px 100%, #a87a45; }
-.oldtop { background: #8c8a70; }
-.oak { background: repeating-linear-gradient(90deg, #b98a57 0 26px, #a97a48 26px 27px, #c29563 27px 52px, #a97a48 52px 53px); }
-.newwall { background: #dfe6e4; }
-.tile { background: linear-gradient(90deg, #0000 calc(100% - 1px), #b9c4c2 0) 0 0 / 18px 100%, linear-gradient(#0000 calc(100% - 1px), #b9c4c2 0) 0 0 / 100% 10px, #fff; }
-.newcab { background: linear-gradient(90deg, #0000 calc(100% - 2px), #15222e 0) 0 0 / 54px 100%, linear-gradient(90deg, #0000 41px, #d8b878 41px 44px, #0000 44px) 0 12px / 54px 20px repeat-x, #2f4a5c; }
-.island { background: linear-gradient(90deg, #0000 calc(100% - 2px), #6f2c20 0) 0 0 / 55px 100%, #8b3a2a; }
-.marble { background: linear-gradient(120deg, #0000 40%, #c6cbcd 41% 42%, #0000 43% 70%, #d3d7d8 71% 72%, #0000 73%), #f6f6f4; }
-.lamp { background: linear-gradient(90deg, #0000 47%, #1c2b3a 47% 53%, #0000 53%) 0 0 / 100% 55% no-repeat, radial-gradient(ellipse at 50% 100%, #ffdf97 0 40%, #c9a96e 41% 60%, #0000 61%) 0 100% / 100% 48% no-repeat; }
-
-.steel { background: linear-gradient(90deg, #8b3a2a 0 25%, #a9523f 25% 75%, #8b3a2a 75%); }
-.glass { background: linear-gradient(90deg, #0000 calc(100% - 3px), #1c2b3a 0) 0 0 / 40px 100%, linear-gradient(#0000 88%, #1c2b3a 0), linear-gradient(115deg, #ffe7b0 0 22%, #f0cf8d 22% 34%, #cfe0e6 60%); }
-.paving { background: linear-gradient(90deg, #0000 calc(100% - 1.5px), #a3a9ab 0) 0 0 / 40px 100%, linear-gradient(#0000 calc(100% - 1.5px), #a3a9ab 0) 0 0 / 100% 40px, #c9ced0; }
-
+/* Rendered buildings, placed beside the words. */
 /* Home opening */
 .track { position: relative; height: 420vh; }
 .stage { --p: 1; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 38rem; overflow: hidden; background: linear-gradient(#c4d5df, #e9eff1 70%); }
 .model { position: absolute !important; left: 50%; top: 60%; width: min(112vw, 88vh); transform: translate(-50%, -50%); }
-.stage .scene { top: 34%; }
-.stage .world { --fit: 0.6; --top: 52%; }
 /* Service page opening */
 .short { position: relative; height: 210vh; }
 .short .stage { background: linear-gradient(#d5dfe4, #eef1f2); min-height: 36rem; }
-.short .world { --fit: 0.56; --top: 60%; }
 @media (min-width: 1024px) {
   .model { left: 68%; top: 54%; width: min(66vw, 118vh); }
-  .stage .scene { top: 0; left: 40%; }
-  .stage .world { --fit: 1.12; --top: 66%; }
-  .short .world { --fit: 1; --top: 68%; }
 }
-@media (min-width: 1500px) { .stage .world { --fit: 1.25; } }
 @media (prefers-reduced-motion: reduce) { .track, .short { height: auto; } .stage { position: relative; } }
