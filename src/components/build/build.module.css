@@ -45,6 +45,7 @@
 /* Home opening */
 .track { position: relative; height: 420vh; }
 .stage { --p: 1; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 38rem; overflow: hidden; background: linear-gradient(#c4d5df, #e9eff1 70%); }
+.model { position: absolute !important; left: 50%; top: 60%; width: min(112vw, 88vh); transform: translate(-50%, -50%); }
 .stage .scene { top: 34%; }
 .stage .world { --fit: 0.6; --top: 52%; }
 /* Service page opening */
@@ -52,6 +53,7 @@
 .short .stage { background: linear-gradient(#d5dfe4, #eef1f2); min-height: 36rem; }
 .short .world { --fit: 0.56; --top: 60%; }
 @media (min-width: 1024px) {
+  .model { left: 68%; top: 54%; width: min(66vw, 118vh); }
   .stage .scene { top: 0; left: 40%; }
   .stage .world { --fit: 1.12; --top: 66%; }
   .short .world { --fit: 1; --top: 68%; }

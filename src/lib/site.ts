@@ -1,5 +1,8 @@
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+/** A file in /public, wherever the site is served from. */
+export const asset = (path: string) => `${basePath}${path}`;
+
 export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
