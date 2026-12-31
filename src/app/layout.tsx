@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import TrustStrip from "@/components/TrustStrip";
@@ -10,18 +10,25 @@ import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
 
 // Display face for headings; body face for all UI text (per CLAUDE.md).
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+const playfair = localFont({
+  src: [
+    { path: "./fonts/playfair-display.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/playfair-display.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-display",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: [
+    { path: "./fonts/inter.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/inter.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-sans",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
