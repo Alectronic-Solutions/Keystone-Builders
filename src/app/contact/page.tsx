@@ -38,7 +38,7 @@ const contactDetails = [
     value: (
       <span className="text-ink-soft">
         {site.serviceArea} and Allegheny County.{" "}
-        <Link href="/areas" className="font-semibold text-accent-ink underline underline-offset-2 hover:text-primary">
+        <Link href="/areas" className="font-semibold text-rust underline underline-offset-2 hover:text-primary">
           See all areas
         </Link>
       </span>
@@ -64,7 +64,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-content px-4 py-16 md:py-24">
           <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
             {/* Form. */}
-            <Reveal className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-primary/5 md:p-8">
+            <Reveal className="bg-white p-6 md:p-10">
               <h2 className="font-display text-2xl font-bold text-primary">Project details</h2>
               <p className="mt-2 text-base text-ink-soft">
                 The more you share, the more accurate your estimate will be.
@@ -93,31 +93,6 @@ export default function ContactPage() {
                   ))}
                 </ul>
 
-                {/* License badge. */}
-                <div className="rounded-lg bg-primary p-6 text-background">
-                  <p className="font-display text-lg font-bold">Licensed and fully insured</p>
-                  <p className="mt-2 text-base text-background/80">
-                    General Liability and Workers Comp coverage on every job, so you are protected from the first day to the last.
-                  </p>
-                </div>
-
-                {/* Map. */}
-                <div>
-                  <p className="mb-3 text-base font-semibold text-primary">Our service area</p>
-                  <div className="overflow-hidden rounded-lg ring-1 ring-primary/10 shadow-sm">
-                    <iframe
-                      title="Keystone Builders Pittsburgh service area map"
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193785.17878707437!2d-80.19026689999999!3d40.44062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8834f16f48068503%3A0x8df915a15aa21b34!2sPittsburgh%2C%20PA!5e0!3m2!1sen!2sus!4v1720000000000!5m2!1sen!2sus"
-                      className="block h-[260px] w-full border-0 lg:h-[220px]"
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                    />
-                  </div>
-                  <p className="mt-2 text-sm text-ink-soft">
-                    Serving Allegheny, Butler, Westmoreland &amp; Washington counties.
-                  </p>
-                </div>
               </div>
             </Reveal>
           </div>

@@ -49,18 +49,18 @@ export default function WarrantyPage() {
 
       <Section tone="linen">
         <div className="grid gap-8 lg:grid-cols-2">
-          <Reveal className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-primary/10 md:p-8">
+          <Reveal className="bg-white p-6 md:py-8">
             <h2 className="font-display text-2xl font-bold text-primary">What is covered</h2>
             <ul className="mt-6 space-y-3">
               {covered.map((c) => (
                 <li key={c} className="flex gap-3 text-base text-ink">
-                  <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">&#10003;</span>
+                  <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-primary">&#10003;</span>
                   {c}
                 </li>
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.1} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-primary/10 md:p-8">
+          <Reveal delay={0.1} className="bg-white p-6 md:py-8">
             <h2 className="font-display text-2xl font-bold text-primary">What is not covered</h2>
             <ul className="mt-6 space-y-3">
               {notCovered.map((c) => (
@@ -78,8 +78,8 @@ export default function WarrantyPage() {
         <SectionHeading title="How to request warranty service" />
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
           {claimSteps.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={i * 0.08} className="rounded-xl bg-background p-6 ring-1 ring-primary/10">
-              <p className="font-display text-3xl font-bold text-accent-ink">{i + 1}</p>
+            <Reveal as="li" key={step.title} delay={i * 0.08} className="rounded bg-background p-6 ring-1 ring-primary/10">
+              <p className="font-display text-3xl font-bold text-rust">{i + 1}</p>
               <h3 className="mt-2 font-display text-xl font-bold text-primary">{step.title}</h3>
               <p className="mt-2 text-base leading-relaxed text-ink-soft">{step.body}</p>
             </Reveal>

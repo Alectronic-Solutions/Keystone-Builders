@@ -91,7 +91,7 @@ export default function CareersForm({ positions }: { positions: string[] }) {
         <button
           type="submit"
           disabled={submitting}
-          className="shine btn-3d inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent px-6 text-base font-semibold text-primary disabled:opacity-70 sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent px-6 text-base font-semibold text-primary disabled:opacity-70 sm:w-auto"
         >
           <span className="relative z-[1]">{submitting ? "Sending..." : "Submit application"}</span>
         </button>

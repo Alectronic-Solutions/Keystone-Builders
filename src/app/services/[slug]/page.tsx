@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ParallaxPageHeader from "@/components/ParallaxPageHeader";
+import ServiceBuild from "@/components/build/ServiceBuild";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
@@ -49,19 +49,14 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(service.faqs)) }}
       />
 
-      <ParallaxPageHeader
-        title={service.title}
-        intro={service.heroIntro}
-        image={service.heroImage}
-        imageAlt={service.heroImageAlt}
-      />
+      <ServiceBuild slug={service.slug} title={service.title} intro={service.heroIntro} />
 
       {/* At-a-glance facts. */}
       <section className="border-b border-primary/10 bg-white">
         <dl className="mx-auto grid max-w-content grid-cols-2 gap-x-4 gap-y-8 px-4 py-10 md:grid-cols-4">
           {service.facts.map((fact) => (
             <div key={fact.label}>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-ink-soft">{fact.label}</dt>
+              <dt className="text-sm font-semibold text-ink-soft">{fact.label}</dt>
               <dd className="mt-1 font-display text-lg font-bold text-primary sm:text-xl">{fact.value}</dd>
             </div>
           ))}
@@ -82,7 +77,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                 {service.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-3 text-base text-ink">
-                    <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
+                    <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-primary">
                       &#10003;
                     </span>
                     {feature}
@@ -91,7 +86,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
               </ul>
             </Reveal>
           </div>
-          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl">
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded shadow-xl">
             <Image
               src={service.image}
               alt={service.imageAlt}
@@ -109,9 +104,9 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           title="What is included"
           intro="Every project is run by one Keystone project manager, from first estimate to final walkthrough."
         />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-x-12 sm:grid-cols-2">
           {service.included.map((item, i) => (
-            <Reveal as="li" key={item.title} delay={(i % 3) * 0.08} className="rounded-xl bg-background p-6 ring-1 ring-primary/10">
+            <Reveal as="li" key={item.title} delay={(i % 3) * 0.08} className="border-t border-primary/25 py-6">
               <h3 className="font-display text-lg font-bold text-primary">{item.title}</h3>
               <p className="mt-2 text-base leading-relaxed text-ink-soft">{item.body}</p>
             </Reveal>
@@ -132,7 +127,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           <Reveal className="mt-6">
             <Link
               href="/before-after"
-              className="inline-flex min-h-11 items-center text-base font-semibold text-accent-ink underline underline-offset-2 hover:text-primary"
+              className="inline-flex min-h-11 items-center text-base font-semibold text-rust underline underline-offset-2 hover:text-primary"
             >
               More before and after photos
             </Link>
@@ -164,7 +159,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
 
       {/* FAQs. */}
       <Section tone={comparison ? "white" : "linen"}>
-        <div className="mx-auto max-w-2xl">
+        <div className="max-w-3xl">
           <SectionHeading title={`${service.title} questions`} align="center" />
           <div className="mt-10">
             <FaqList faqs={service.faqs} />
@@ -175,21 +170,20 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       {/* Other services. */}
       <section className="border-t border-primary/10 bg-background">
         <div className="mx-auto max-w-content px-4 py-12">
-          <h2 className="text-center font-display text-2xl font-bold text-primary md:text-left">Other services</h2>
+          <h2 className="font-display text-2xl font-bold text-primary md:text-left">Other services</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-3">
             {others.map((s) => (
               <li key={s.slug}>
                 <Link
                   href={`/services/${s.slug}`}
-                  className="group flex min-h-16 items-center justify-between gap-3 rounded-xl bg-white px-5 py-4 ring-1 ring-primary/10 transition-shadow hover:shadow-md"
+                  className="flex min-h-14 items-center border-t-2 border-primary py-3 font-display text-xl font-bold text-primary hover:text-rust hover:underline"
                 >
-                  <span className="font-semibold text-primary">{s.title}</span>
-                  <span aria-hidden="true" className="text-accent-ink transition-transform group-hover:translate-x-1">&rarr;</span>
+                  {s.title}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-8 text-center md:text-left">
+          <div className="mt-8">
             <Button href="/services" variant="outline">All services</Button>
           </div>
         </div>

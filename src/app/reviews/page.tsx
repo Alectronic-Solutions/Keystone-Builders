@@ -19,7 +19,7 @@ export default function ReviewsPage() {
   return (
     <>
       <ParallaxPageHeader
-        title="In our clients' words"
+        title="Sample reviews"
         intro="Sample reviews written for this demo. Keystone Builders is a fictional company, so these are not real clients."
         image={`${basePath}/images/home-exterior-minimal.jpg`}
         imageAlt="Finished modern home on a landscaped lot"

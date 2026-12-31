@@ -1,6 +1,6 @@
 // Privacy Policy: required disclosure for form data collection.
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
+import ParallaxPageHeader from "@/components/ParallaxPageHeader";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader
+      <ParallaxPageHeader
         title="Privacy Policy"
         intro={`Effective date: January 1, ${new Date().getFullYear()}. This policy covers how ${site.legalName} handles information collected through this website.`}
       />

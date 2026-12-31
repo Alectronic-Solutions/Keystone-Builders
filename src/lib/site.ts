@@ -1,4 +1,4 @@
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/Keystone-Builders";
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink & { children?: NavLink[] };
@@ -18,9 +18,7 @@ export const site = {
   phoneDisplay: "(412) 555-0142",
   phoneHref: "tel:+14125550142",
 
-  email: "info@keystonebuilders.com",
-  // FormSubmit's AJAX endpoint returns CORS-safe JSON so failed sends can be detected.
-  formSubmitAction: "https://formsubmit.co/ajax/info@keystonebuilders.com",
+  email: "info@keystonebuilders.example",
 
   license: "PA HIC #SAMPLE (demo)",
   foundedYear: 2009,
@@ -54,7 +52,7 @@ export const site = {
       children: [
         { label: "Project Portfolio", href: "/projects", description: "Recent homes, remodels, and commercial work" },
         { label: "Before and After", href: "/before-after", description: "Drag the slider to compare finished rooms" },
-        { label: "Client Reviews", href: "/reviews", description: "What homeowners say about working with us" },
+        { label: "Sample Reviews", href: "/reviews", description: "Sample reviews written for this demo" },
       ],
     },
     {

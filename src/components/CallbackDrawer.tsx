@@ -15,7 +15,7 @@ type DrawerProps = {
 const inputBase =
   "min-h-12 w-full rounded-md border border-primary/20 bg-white px-3.5 text-base text-ink outline-none transition-colors placeholder:text-ink-soft/60 focus:border-accent focus:ring-2 focus:ring-accent/30";
 
-const labelBase = "mb-1 block text-sm font-semibold uppercase tracking-wide text-primary";
+const labelBase = "mb-1 block text-sm font-semibold text-primary";
 
 export default function CallbackDrawer({ open, onClose }: DrawerProps) {
   const [submitting, setSubmitting] = useState(false);
@@ -144,7 +144,7 @@ export default function CallbackDrawer({ open, onClose }: DrawerProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="shine btn-3d mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent text-base font-semibold text-primary disabled:opacity-70"
+                    className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent text-base font-semibold text-primary disabled:opacity-70"
                   >
                     <span className="relative z-[1]">
                       {submitting ? "Sending..." : "Request callback"}
@@ -153,7 +153,7 @@ export default function CallbackDrawer({ open, onClose }: DrawerProps) {
 
                   <p className="text-center text-sm text-ink-soft">
                     Or call us now:{" "}
-                    <a href={site.phoneHref} className="font-semibold text-accent-ink">
+                    <a href={site.phoneHref} className="font-semibold text-rust">
                       {site.phoneDisplay}
                     </a>
                   </p>

@@ -60,7 +60,7 @@ export default function CareersPage() {
         <SectionHeading title="Why people stay" intro="Many of our carpenters have been with us for over a decade." />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((b, i) => (
-            <Reveal as="li" key={b.title} delay={i * 0.06} className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-primary/10">
+            <Reveal as="li" key={b.title} delay={i * 0.06} className="border-t-2 border-primary py-6">
               <h3 className="font-display text-lg font-bold text-primary">{b.title}</h3>
               <p className="mt-2 text-base leading-relaxed text-ink-soft">{b.body}</p>
             </Reveal>
@@ -73,11 +73,11 @@ export default function CareersPage() {
         <ul className="mt-10 space-y-5">
           {positions.map((p) => (
             <Reveal as="li" key={p.title}>
-              <article className="rounded-2xl bg-background p-6 ring-1 ring-primary/10 md:p-8">
+              <article className="border-t-2 border-primary py-6 md:py-8">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                   <h3 className="font-display text-2xl font-bold text-primary">{p.title}</h3>
                   <p className="text-sm font-semibold text-ink-soft">
-                    {p.type} &middot; {p.location}
+                    {p.type}, {p.location}
                   </p>
                 </div>
                 <p className="mt-3 text-base leading-relaxed text-ink-soft">{p.body}</p>
@@ -103,7 +103,7 @@ export default function CareersPage() {
               intro="Send a few details and we will be in touch. No resume? No problem. Tell us about the work you have done."
             />
           </div>
-          <Reveal className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-primary/10 md:p-8">
+          <Reveal className="bg-white p-6 md:py-8">
             <CareersForm positions={positions.map((p) => p.title)} />
           </Reveal>
         </div>

@@ -4,10 +4,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import TrustStrip from "@/components/TrustStrip";
 import Footer from "@/components/Footer";
-import FloatingCallButton from "@/components/FloatingCallButton";
-import ScrollProgress from "@/components/ScrollProgress";
 import MotionProvider from "@/components/MotionProvider";
 import { site, basePath } from "@/lib/site";
+import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
 
 // Display face for headings; body face for all UI text (per CLAUDE.md).
@@ -85,13 +84,21 @@ export default function RootLayout({
           Skip to main content
         </a>
         <MotionProvider>
-          <ScrollProgress />
           <TrustStrip />
           <Navbar />
           <main id="main-content" className="flex-1">{children}</main>
           <Footer />
           <DemoNotice />
-          <FloatingCallButton />
+          <DemoChat
+            site="keystone-builders"
+            name={site.name}
+            note="Keystone Builders is a made-up company. Answers come from an AI."
+            greeting="Ask about costs, timelines, payments or whether we work in your town."
+            starters={["What does a kitchen remodel cost?", "When do I pay?", "Do you work in Cranberry Township?"]}
+            base={basePath}
+            pages={{ "/contact/": "Get an estimate", "/services/": "Services", "/financing/": "Financing", "/areas/": "Areas we serve", "/faq/": "Questions", "/warranty/": "Warranty", "/process/": "Process" }}
+            theme={{ "--chat-main": "#8b3a2a", "--chat-on-main": "#ffffff", "--chat-paper": "#eef1f2", "--chat-card": "#ffffff", "--chat-ink": "#1c2b3a", "--chat-line": "#c5cdd2", "--chat-radius": "4px", "--chat-font": "var(--font-sans), sans-serif", "--chat-head-font": "var(--font-display), serif", "--chat-lift": "0px" }}
+          />
         </MotionProvider>
       </body>
     </html>

@@ -86,11 +86,7 @@ export default function Navbar() {
   // Trust strip is exactly 32px (h-8). Nav slides up to cover it as user scrolls,
   // then transitions to full glass. 0 = at top, 1 = fully transitioned.
   const STRIP_H = 32;
-  const t = Math.min(Math.max((scrollY - STRIP_H) / 56, 0), 1);
   const navTop = Math.max(STRIP_H - scrollY, 0); // slides from 32px to 0
-  const scrolled = scrollY > STRIP_H;
-  // The open mobile menu needs a solid bar behind it even at the top of the page.
-  const solid = scrolled || open;
 
   const isActive = (href: string) => {
     const path = (pathname || "/").replace(/\/$/, "") || "/";
@@ -119,20 +115,9 @@ export default function Navbar() {
         className="fixed inset-x-0 z-50 transition-[background-color,box-shadow] duration-300"
         style={{
           top: navTop,
-          backgroundColor: open ? "rgba(20,32,45,0.98)" : `rgba(28,43,58,${(t * 0.88).toFixed(3)})`,
-          backdropFilter: solid ? "blur(18px) saturate(1.6)" : "none",
-          WebkitBackdropFilter: solid ? "blur(18px) saturate(1.6)" : "none",
-          boxShadow: solid
-            ? "0 1px 0 rgba(201,169,110,0.15), 0 8px 32px rgba(0,0,0,0.28)"
-            : "none",
+          backgroundColor: "#1c2b3a",
         }}
       >
-        {/* Gold hairline at top, fades in as nav becomes opaque (premium detail). */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent"
-          style={{ opacity: t }}
-        />
 
         <div className="mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-3.5 lg:py-4">
           <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
@@ -146,7 +131,7 @@ export default function Navbar() {
               const linkClass = `relative inline-flex min-h-11 items-center text-[15px] font-medium transition-colors duration-200 after:absolute after:bottom-1.5 after:left-0 after:h-[1.5px] after:rounded-full after:bg-accent after:transition-all after:duration-300 ${
                 active
                   ? "text-white after:w-full"
-                  : "text-background/75 hover:text-white after:w-0 hover:after:w-full"
+                  : "text-background/85 hover:text-white after:w-0 hover:after:w-full"
               }`;
 
               if (!item.children) {
@@ -177,7 +162,7 @@ export default function Navbar() {
                     aria-controls={panelId(item.label)}
                     aria-label={`${expanded ? "Hide" : "Show"} ${item.label} menu`}
                     onClick={() => setMenu(expanded ? null : item.label)}
-                    className="ml-0.5 inline-flex h-8 w-8 items-center justify-center rounded-md text-background/70 transition-colors hover:text-white"
+                    className="ml-0.5 inline-flex h-8 w-8 items-center justify-center rounded-md text-background/85 transition-colors hover:text-white"
                   >
                     <ChevronIcon className={`h-3.5 w-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
                   </button>
@@ -208,7 +193,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="hidden items-center gap-1.5 rounded-md border border-background/20 px-3.5 py-2 text-[15px] font-medium text-background/75 transition-all duration-200 hover:border-accent/60 hover:text-white xl:inline-flex"
+              className="hidden items-center gap-1.5 rounded-md border border-background/20 px-3.5 py-2 text-[15px] font-medium text-background/85 transition-all duration-200 hover:border-accent/60 hover:text-white xl:inline-flex"
             >
               <ClipboardIcon />
               Callback
@@ -216,7 +201,7 @@ export default function Navbar() {
 
             <a
               href={site.phoneHref}
-              className="shine btn-3d inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-[15px] font-semibold text-primary"
+              className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-[15px] font-semibold text-primary"
             >
               <span className="relative z-[1] inline-flex items-center gap-2">
                 <PhoneIcon />
@@ -302,12 +287,12 @@ export default function Navbar() {
                                     className={`flex min-h-12 flex-col justify-center border-l-2 py-2 pl-4 transition-colors ${
                                       isActive(child.href)
                                         ? "border-accent text-white"
-                                        : "border-background/15 text-background/75 hover:text-white"
+                                        : "border-background/15 text-background/85 hover:text-white"
                                     }`}
                                   >
                                     <span className="text-base font-medium">{child.label}</span>
                                     {child.description && (
-                                      <span className="text-sm text-background/55">{child.description}</span>
+                                      <span className="text-sm text-background/85">{child.description}</span>
                                     )}
                                   </Link>
                                 </li>
@@ -332,7 +317,7 @@ export default function Navbar() {
                   <li className="pb-5 pt-2">
                     <a
                       href={site.phoneHref}
-                      className="shine btn-3d flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-4 text-base font-semibold text-primary"
+                      className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-4 text-base font-semibold text-primary"
                     >
                       <span className="relative z-[1] inline-flex items-center gap-2">
                         <PhoneIcon />
@@ -356,7 +341,7 @@ export default function Navbar() {
 // richer layouts with photos; other groups render as a two-column link list.
 function DropdownPanel({ item, isActive }: { item: NavItem; isActive: (href: string) => boolean }) {
   const children = item.children ?? [];
-  const card = "overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-primary/10";
+  const card = "overflow-hidden rounded bg-white shadow-2xl ring-1 ring-primary/10";
   const linkBase = "group/link flex rounded-lg p-3 transition-colors hover:bg-background";
 
   if (item.label === "Services") {
@@ -371,7 +356,7 @@ function DropdownPanel({ item, isActive }: { item: NavItem; isActive: (href: str
                   <Image src={s.image} alt="" fill sizes="64px" className="object-cover" />
                 </span>
                 <span>
-                  <span className={`block text-[15px] font-semibold ${isActive(`/services/${s.slug}`) ? "text-accent-ink" : "text-primary"}`}>
+                  <span className={`block text-[15px] font-semibold ${isActive(`/services/${s.slug}`) ? "text-rust" : "text-primary"}`}>
                     {s.title}
                   </span>
                   <span className="mt-0.5 block text-sm leading-snug text-ink-soft">
@@ -383,10 +368,10 @@ function DropdownPanel({ item, isActive }: { item: NavItem; isActive: (href: str
           ))}
         </ul>
         <div className="flex items-center justify-between border-t border-primary/10 bg-background px-5 py-3.5">
-          <Link href="/services" className="text-sm font-semibold text-primary hover:text-accent-ink">
-            View all services &rarr;
+          <Link href="/services" className="text-sm font-semibold text-primary hover:text-rust">
+            View all services
           </Link>
-          <Link href="/contact" className="text-sm font-semibold text-accent-ink hover:text-primary">
+          <Link href="/contact" className="text-sm font-semibold text-rust hover:text-primary">
             Get a free estimate
           </Link>
         </div>
@@ -404,7 +389,7 @@ function DropdownPanel({ item, isActive }: { item: NavItem; isActive: (href: str
             {children.map((c) => (
               <li key={c.href}>
                 <Link href={c.href} className={`${linkBase} flex-col`}>
-                  <span className={`text-[15px] font-semibold ${isActive(c.href) ? "text-accent-ink" : "text-primary"}`}>{c.label}</span>
+                  <span className={`text-[15px] font-semibold ${isActive(c.href) ? "text-rust" : "text-primary"}`}>{c.label}</span>
                   <span className="mt-0.5 text-sm text-ink-soft">{c.description}</span>
                 </Link>
               </li>
@@ -416,7 +401,7 @@ function DropdownPanel({ item, isActive }: { item: NavItem; isActive: (href: str
           <span className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
           <span className="absolute inset-x-0 bottom-0 p-4">
             <span className="block font-display text-base font-bold leading-snug text-white">{featured.title}</span>
-            <span className="mt-1 block text-sm text-background/75">{featured.location}</span>
+            <span className="mt-1 block text-sm text-background/85">{featured.location}</span>
           </span>
         </Link>
       </div>
@@ -430,7 +415,7 @@ function DropdownPanel({ item, isActive }: { item: NavItem; isActive: (href: str
         {children.map((c) => (
           <li key={c.href}>
             <Link href={c.href} className={`${linkBase} flex-col`}>
-              <span className={`text-[15px] font-semibold ${isActive(c.href) ? "text-accent-ink" : "text-primary"}`}>{c.label}</span>
+              <span className={`text-[15px] font-semibold ${isActive(c.href) ? "text-rust" : "text-primary"}`}>{c.label}</span>
               <span className="mt-0.5 text-sm leading-snug text-ink-soft">{c.description}</span>
             </Link>
           </li>

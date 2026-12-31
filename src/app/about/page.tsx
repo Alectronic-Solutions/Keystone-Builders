@@ -4,9 +4,6 @@ import Image from "next/image";
 import ParallaxPageHeader from "@/components/ParallaxPageHeader";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
-import StatStrip from "@/components/StatStrip";
-import ProcessSection from "@/components/home/ProcessSection";
-import Testimonials from "@/components/Testimonials";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 import { site, basePath } from "@/lib/site";
@@ -39,8 +36,8 @@ export default function AboutPage() {
   return (
     <>
       <ParallaxPageHeader
-        title="A Pittsburgh builder you can count on"
-        intro="Family owned since 2009, we have grown from kitchen remodels into one of the region's trusted names in custom homes and commercial construction."
+        title="One truck in 2009. Four crews now."
+        intro="Still family owned, still in Pittsburgh, and the owner still walks every job."
         image={`${basePath}/images/crew-working.jpg`}
         imageAlt="Keystone Builders crew at work on a Pittsburgh construction site"
       />
@@ -62,13 +59,11 @@ export default function AboutPage() {
             <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-soft md:text-lg">
               <p>
                 Keystone Builders started in {site.foundedYear} with a single
-                crew, a used truck, and a simple promise: do excellent work and
-                treat people right. Word traveled fast through {site.serviceArea}.
+                crew and a used truck, doing kitchens around {site.serviceArea}.
               </p>
               <p>
                 Today we build custom homes, additions, and commercial spaces
-                across the region. We are bigger, but the promise has not
-                changed. Every project still gets a dedicated project manager and
+                across the region. Every project still gets a dedicated project manager and
                 the same crews who built our reputation.
               </p>
               <p>
@@ -81,20 +76,18 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <StatStrip />
-
       {/* Values. */}
       <Section tone="white">
         <SectionHeading
           title="What we stand for"
-          intro="Three principles guide every decision we make on your project."
+          intro="Three things we hold each other to."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-x-12 md:grid-cols-3">
           {values.map((value, i) => (
             <Reveal
               key={value.title}
               delay={i * 0.08}
-              className="rounded-lg bg-background p-7 shadow-sm ring-1 ring-primary/5"
+              className="border-t-2 border-primary py-7"
             >
               <h3 className="font-display text-xl font-bold text-primary">
                 {value.title}
@@ -107,15 +100,13 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <ProcessSection />
-
       {/* Credentials. */}
       <Section tone="linen">
         <SectionHeading
           title="Licensed, insured, and accountable"
-          intro="The credentials behind every Keystone project."
+          intro="Ask us for the certificates and we send them the same day."
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-x-12 sm:grid-cols-2">
           {[
             { label: "License", value: site.license },
             { label: "Insurance", value: "General Liability and Workers Comp" },
@@ -125,9 +116,9 @@ export default function AboutPage() {
             <Reveal
               key={item.label}
               delay={i * 0.06}
-              className="rounded-lg border border-primary/10 bg-white p-6"
+              className="flex flex-wrap justify-between gap-x-6 border-t border-primary/25 py-4"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">
+              <p className="text-sm font-semibold text-ink-soft">
                 {item.label}
               </p>
               <p className="mt-2 font-semibold text-primary">{item.value}</p>
@@ -136,7 +127,6 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Testimonials tone="white" />
       <CTASection />
     </>
   );

@@ -56,7 +56,7 @@ export function TestimonialCard({
   tone?: "linen" | "white";
 }) {
   return (
-    <div className={`flex h-full flex-col rounded-2xl px-6 py-7 shadow-sm ring-1 ring-primary/10 sm:px-8 sm:py-8 ${tone === "white" ? "bg-white" : "bg-background"}`}>
+    <div className={`flex h-full flex-col px-6 py-7 sm:px-8 sm:py-8 ${tone === "white" ? "bg-white" : "bg-background"}`}>
       <blockquote className="flex-1 text-base leading-relaxed text-ink md:text-lg">
         {testimonial.quote}
       </blockquote>

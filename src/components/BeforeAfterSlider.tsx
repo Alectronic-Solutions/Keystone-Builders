@@ -129,10 +129,10 @@ export default function BeforeAfterSlider({ before, after, initialPosition = 50 
       </div>
 
       {/* Corner labels. */}
-      <span className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-primary/75 px-2 py-0.5 text-xs font-semibold text-background">
+      <span className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-primary/75 px-2 py-0.5 text-sm font-semibold text-background">
         Before
       </span>
-      <span className="pointer-events-none absolute bottom-3 right-3 z-10 rounded bg-primary/75 px-2 py-0.5 text-xs font-semibold text-background">
+      <span className="pointer-events-none absolute bottom-3 right-3 z-10 rounded bg-primary/75 px-2 py-0.5 text-sm font-semibold text-background">
         After
       </span>
     </div>

@@ -7,25 +7,14 @@ import { homeFaqs, faqSchema } from "@/lib/faqs";
 
 export default function FaqSection() {
   return (
-    <Section tone="linen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(homeFaqs)) }}
-      />
-      <div className="mx-auto max-w-2xl">
-        <SectionHeading
-          title="Common questions"
-          intro="Straight answers to what homeowners ask us most before they reach out."
-          align="center"
-        />
-        <div className="mt-12">
-          <FaqList faqs={homeFaqs} />
+    <Section tone="white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(homeFaqs)) }} />
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+        <div>
+          <SectionHeading title="Asked at every first visit" />
+          <Button href="/faq" variant="outline" className="mt-8">All questions</Button>
         </div>
-        <div className="mt-10 text-center">
-          <Button href="/faq" variant="outline">
-            See all questions
-          </Button>
-        </div>
+        <FaqList faqs={homeFaqs} />
       </div>
     </Section>
   );

@@ -37,7 +37,7 @@ export default function ProjectGallery({ images }: { images: GalleryImage[] }) {
               />
               {/* Caption slides up on hover. */}
               <div className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-primary/85 to-transparent px-4 pb-4 pt-8 transition-transform duration-300 group-hover:translate-y-0">
-                <p className="text-xs font-semibold text-background">{img.alt}</p>
+                <p className="text-sm font-semibold text-background">{img.alt}</p>
               </div>
             </button>
           </Reveal>
