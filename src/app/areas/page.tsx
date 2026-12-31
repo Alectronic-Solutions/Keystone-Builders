@@ -105,8 +105,8 @@ const highlights = [
         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
       </svg>
     ),
-    stat: site.projectsCompleted,
-    label: "Projects completed across the region",
+    stat: "Weekly",
+    label: "Progress updates on every project",
   },
 ];
 

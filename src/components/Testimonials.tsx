@@ -67,7 +67,7 @@ export function TestimonialCard({
         <div>
           <p className="font-semibold text-primary">{testimonial.name}</p>
           <p className="text-base text-ink-soft">
-            {testimonial.project} &middot; {testimonial.location}, {testimonial.year}
+            Sample quote, {testimonial.project.toLowerCase()} in {testimonial.location}
           </p>
         </div>
       </div>

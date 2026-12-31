@@ -22,7 +22,7 @@ export const site = {
   // FormSubmit's AJAX endpoint returns CORS-safe JSON so failed sends can be detected.
   formSubmitAction: "https://formsubmit.co/ajax/info@keystonebuilders.com",
 
-  license: "PA HIC #PA088416",
+  license: "PA HIC #SAMPLE (demo)",
   foundedYear: 2009,
 
   serviceArea: "Greater Pittsburgh",
@@ -33,9 +33,6 @@ export const site = {
   // Real deployed URL (GitHub Pages project site, no custom domain configured).
   url: `https://alectronic-solutions.github.io${basePath}`,
 
-  // Headline proof points. Years in business is computed from foundedYear.
-  projectsCompleted: "250+",
-  onTimeRate: "98%",
   warranty: "2 year",
 
   // Primary navigation. Items with children render as dropdowns on desktop

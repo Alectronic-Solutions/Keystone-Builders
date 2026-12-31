@@ -25,10 +25,10 @@ const reasons = [
 ];
 
 const badges = [
-  { label: "PA Licensed", detail: site.license.replace(/^PA\s+/, "") },
+  { label: "License shown", detail: "On every contract" },
   { label: "Fully Insured", detail: "GL + Workers Comp" },
   { label: `Since ${site.foundedYear}`, detail: `${new Date().getFullYear() - site.foundedYear}+ years building` },
-  { label: `${site.onTimeRate} On Time`, detail: "Proven track record" },
+  { label: "Weekly updates", detail: "Every project" },
 ];
 
 export default function WhyUs() {

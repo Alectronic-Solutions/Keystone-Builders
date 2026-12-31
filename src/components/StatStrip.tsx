@@ -10,8 +10,8 @@ export default function StatStrip() {
 
   const stats = [
     { value: `${years}+`, label: "Years building in Pittsburgh" },
-    { value: site.projectsCompleted, label: "Projects completed" },
-    { value: site.onTimeRate, label: "On-time completion" },
+    { value: "4", label: "Counties we build in" },
+    { value: "1", label: "Project manager, start to finish" },
     { value: site.warranty, label: "Workmanship warranty" },
   ];
 
