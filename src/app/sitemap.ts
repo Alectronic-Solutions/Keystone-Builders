@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
     { path: "/careers", priority: 0.4, changeFrequency: "monthly" },
     { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/accessibility", priority: 0.3, changeFrequency: "yearly" },
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map(({ path, priority, changeFrequency }) => ({

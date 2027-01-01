@@ -7,6 +7,20 @@
 .short { position: relative; height: 210vh; }
 .short .stage { min-height: 36rem; }
 @media (min-width: 1024px) {
-  .model { inset: 0 0 0 44%; }
+  .model { inset: 0 0 0 max(44%, calc(50vw - 7rem)); }
 }
 @media (prefers-reduced-motion: reduce) { .track, .short { height: auto; } .stage { position: relative; } }
+/* A short laptop screen: the words get smaller so the header never covers them. */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .stage, .short .stage { min-height: 34rem; }
+  .words { padding-top: 7rem; padding-bottom: 1.5rem; gap: 1.5rem; }
+  .words h1 { font-size: 3.1rem; }
+  .words p[data-extra] { display: none; }
+}
+/* A phone on its side: words left, photo right. */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .stage, .short .stage { min-height: 30rem; }
+  .model { inset: 0 0 0 54%; }
+  .words > * { max-width: 47vw; }
+  .words h1 { font-size: 2.25rem; }
+}

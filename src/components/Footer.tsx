@@ -36,6 +36,7 @@ const columns = [
       { label: "Warranty", href: "/warranty" },
       { label: "FAQ", href: "/faq" },
       { label: "Privacy Policy", href: "/privacy" },
+      { label: "Accessibility", href: "/accessibility" },
     ],
   },
 ];

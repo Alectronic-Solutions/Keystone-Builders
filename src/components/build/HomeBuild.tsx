@@ -37,7 +37,7 @@ export default function HomeBuild() {
     <section ref={track} className={css.track}>
       <div ref={stage} className={css.stage}>
         <PhotoScene handle={scene} dir="house" count={4} width={1300} height={1200} turn="rise" path={walk} phone="(max-width: 1023px)" className={css.model} />
-        <div className="relative mx-auto flex h-full max-w-content flex-col justify-between px-4 pb-12 pt-28 lg:justify-center lg:gap-10 lg:pb-10 lg:pt-32">
+        <div className={`relative mx-auto flex h-full max-w-content flex-col justify-between px-4 pb-12 pt-28 lg:justify-center lg:gap-10 lg:pb-10 lg:pt-32 ${css.words}`}>
           <div className="lg:max-w-[30rem]">
             <h1 className="font-display text-[2.5rem] font-bold leading-[1.02] text-primary sm:text-6xl lg:text-7xl">
               You only pay for what&rsquo;s built
@@ -59,7 +59,7 @@ export default function HomeBuild() {
               <div className="h-full origin-left bg-rust transition-transform duration-500" style={{ transform: `scaleX(${paid / 100})` }} />
             </div>
             <p className="mt-2 text-ink"><b className="font-display text-2xl text-rust">{paid}%</b> paid so far</p>
-            <p className="mt-1 text-sm text-ink-soft max-lg:hidden">An example schedule for a new home. Yours is written into your contract.</p>
+            <p data-extra className="mt-1 text-sm text-ink-soft max-lg:hidden">An example schedule for a new home. Yours is written into your contract.</p>
           </div>
         </div>
       </div>
