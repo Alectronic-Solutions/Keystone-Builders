@@ -4,23 +4,30 @@
 import { useCallback, useRef, useState } from "react";
 import Button from "@/components/Button";
 import { newHomeDraws } from "@/lib/payments";
-import { SceneFrames, type SceneHandle } from "./SceneFrames";
+import type { Path } from "@/lib/photo-gl";
+import { PhotoScene, type PhotoHandle } from "./PhotoScene";
 import { useBuild } from "./useBuild";
 import css from "./build.module.css";
 
 const STARTS = [0, 0.3, 0.46, 0.74, 0.9];
 
-/** Scroll progress skips the empty lot. Frames are rendered pictures in public/scenes/house. */
-const START = 0.2;
-const FRAMES = 36;
+/** Each stage's photo (public/photos/house): foundation, frame, roof and windows, finished. */
+const SHOTS = [0.16, 0.3, 0.46, 0.74, 1];
+const START = 0.16;
+// One slow walk toward the house. The last three photos share the camera, so the house changes in place.
+const walk: Path = (i, p) => {
+  const t = i === 0 ? p : (i - 1 + p) / 3;
+  return { z: 0.25 * t, zoom: 1 + 0.08 * t };
+};
 
 export default function HomeBuild() {
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(4);
-  const scene = useRef<SceneHandle>(null);
+  const scene = useRef<PhotoHandle>(null);
   const onStep = useCallback((p: number) => {
-    scene.current?.to(((p - START) / (1 - START)) * (FRAMES - 1));
+    const n = Math.min(3, SHOTS.filter((s) => p >= s).length - 1);
+    scene.current?.to(n, (p - SHOTS[n]) / (SHOTS[n + 1] - SHOTS[n]));
     setStep(STARTS.filter((s) => p >= s).length - 1);
   }, []);
   useBuild(track, stage, onStep, START);
@@ -29,7 +36,7 @@ export default function HomeBuild() {
   return (
     <section ref={track} className={css.track}>
       <div ref={stage} className={css.stage}>
-        <SceneFrames handle={scene} dir="house" count={FRAMES} width={1200} height={960} className={css.model} />
+        <PhotoScene handle={scene} dir="house" count={4} width={1300} height={1200} turn="rise" path={walk} phone="(max-width: 1023px)" className={css.model} />
         <div className="relative mx-auto flex h-full max-w-content flex-col justify-between px-4 pb-12 pt-28 lg:justify-center lg:gap-10 lg:pb-10 lg:pt-32">
           <div className="lg:max-w-[30rem]">
             <h1 className="font-display text-[2.5rem] font-bold leading-[1.02] text-primary sm:text-6xl lg:text-7xl">

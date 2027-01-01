@@ -1,12 +1,12 @@
-/* Rendered buildings, placed beside the words. */
+/* Photographs of the job, beside the words. */
 /* Home opening */
 .track { position: relative; height: 420vh; }
-.stage { --p: 1; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 38rem; overflow: hidden; background: linear-gradient(#c4d5df, #e9eff1 70%); }
-.model { position: absolute !important; left: 50%; top: 60%; width: min(112vw, 88vh); transform: translate(-50%, -50%); }
+.stage { --p: 1; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 38rem; overflow: hidden; background: #eef1f2; }
+.model { position: absolute !important; inset: 46% 0 0; }
 /* Service page opening */
 .short { position: relative; height: 210vh; }
-.short .stage { background: linear-gradient(#d5dfe4, #eef1f2); min-height: 36rem; }
+.short .stage { min-height: 36rem; }
 @media (min-width: 1024px) {
-  .model { left: 68%; top: 54%; width: min(66vw, 118vh); }
+  .model { inset: 0 0 0 44%; }
 }
 @media (prefers-reduced-motion: reduce) { .track, .short { height: auto; } .stage { position: relative; } }

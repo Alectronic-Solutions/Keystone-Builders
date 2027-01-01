@@ -8,6 +8,7 @@ import MotionProvider from "@/components/MotionProvider";
 import { site, basePath } from "@/lib/site";
 import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
 
 // Display face for headings; body face for all UI text (per CLAUDE.md).
 const playfair = localFont({
@@ -76,8 +77,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
         <link rel="icon" href={`${basePath}/favicon.svg`} type="image/svg+xml" />
         <link rel="shortcut icon" href={`${basePath}/favicon.svg`} />
         <link rel="apple-touch-icon" href={`${basePath}/favicon.svg`} />
@@ -90,6 +92,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <SampleBar />
         <MotionProvider>
           <TrustStrip />
           <Navbar />

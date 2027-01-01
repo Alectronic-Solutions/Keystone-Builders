@@ -1,6 +1,6 @@
 "use client";
 
-// Navbar: transparent at page top, fades to premium dark glass as user scrolls.
+// Navbar: rides under the two thin strips at the top of the page, then holds at the top of the screen.
 // Grouped pages open as dropdown panels on desktop (hover with a mouse, or the
 // chevron button by keyboard and touch) and as an accordion in the mobile menu.
 import { useEffect, useRef, useState } from "react";
@@ -22,28 +22,9 @@ export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
-  const [scrollY, setScrollY] = useState(0);
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
-
-  // Coalesce scroll events into one update per frame; phones fire them rapidly.
-  useEffect(() => {
-    let frame = 0;
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setScrollY(window.scrollY);
-      });
-    };
-    setScrollY(window.scrollY);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -83,11 +64,6 @@ export default function Navbar() {
     };
   }, [open]);
 
-  // Trust strip is exactly 32px (h-8). Nav slides up to cover it as user scrolls,
-  // then transitions to full glass. 0 = at top, 1 = fully transitioned.
-  const STRIP_H = 32;
-  const navTop = Math.max(STRIP_H - scrollY, 0); // slides from 32px to 0
-
   const isActive = (href: string) => {
     const path = (pathname || "/").replace(/\/$/, "") || "/";
     if (href === "/") return path === "/";
@@ -109,14 +85,12 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Zero height and sticky, so the page starts under the bar just as before. */}
+      <div className="sticky top-0 z-50 h-0">
       <nav
         ref={navRef}
         aria-label="Main navigation"
-        className="fixed inset-x-0 z-50 transition-[background-color,box-shadow] duration-300"
-        style={{
-          top: navTop,
-          backgroundColor: "#1c2b3a",
-        }}
+        className="absolute inset-x-0 top-0 bg-primary"
       >
 
         <div className="mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-3.5 lg:py-4">
@@ -331,6 +305,7 @@ export default function Navbar() {
           )}
         </AnimatePresence>
       </nav>
+      </div>
 
       <CallbackDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </>

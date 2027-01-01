@@ -1,35 +1,40 @@
 "use client";
 
 // ServiceBuild: the opening of each service page, with that service's own building.
-// The pictures are rendered in Blender and live in public/scenes.
+// A job under way, then a finished one. The photos live in public/photos.
 import { useCallback, useEffect, useRef } from "react";
 import Button from "@/components/Button";
-import { SceneFrames, type SceneHandle } from "./SceneFrames";
+import type { Path } from "@/lib/photo-gl";
+import { PhotoScene, type PhotoHandle } from "./PhotoScene";
 import { useBuild } from "./useBuild";
 import css from "./build.module.css";
 
-const SCENES: Record<string, { dir: string; frames: number; note: string }> = {
-  "new-home-construction": { dir: "house", frames: 36, note: "Footings, frame, roof, brick, front door." },
-  remodeling: { dir: "kitchen", frames: 30, note: "Same walls, same window. Everything else is new." },
-  additions: { dir: "second-story", frames: 30, note: "The roof goes up, a floor goes in, the roof comes back down." },
-  commercial: { dir: "office", frames: 30, note: "Finished floors light up while the next one is still going in." },
+const SCENES: Record<string, { dir: string; photos: number; note: string }> = {
+  "new-home-construction": { dir: "house", photos: 4, note: "Foundation, frame, roof and windows, siding." },
+  remodeling: { dir: "kitchen", photos: 2, note: "Same kitchen, same window. Everything else is new." },
+  additions: { dir: "second-story", photos: 2, note: "First, framing and sheathing. Keep scrolling for the finished outside." },
+  commercial: { dir: "office", photos: 2, note: "First, the structure going up. Keep scrolling for a finished building." },
 };
+const walk: Path = (_, p) => ({ z: 0.22 * p, zoom: 1 + 0.08 * p });
 
 export default function ServiceBuild({ slug, title, intro }: { slug: string; title: string; intro: string }) {
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const scene = useRef<SceneHandle>(null);
-  const { dir, frames, note } = SCENES[slug];
-  const onStep = useCallback((p: number) => scene.current?.to(p * (frames - 1)), [frames]);
+  const scene = useRef<PhotoHandle>(null);
+  const { dir, photos, note } = SCENES[slug];
+  const onStep = useCallback((p: number) => {
+    const at = Math.min(p, 0.999) * photos;
+    scene.current?.to(Math.floor(at), at % 1);
+  }, [photos]);
   useBuild(track, stage, onStep);
   // Without motion, show the finished work.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) scene.current?.to(frames - 1, true);
-  }, [frames]);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) scene.current?.to(photos - 1, 0, true);
+  }, [photos]);
   return (
     <section ref={track} className={css.short}>
       <div ref={stage} className={css.stage}>
-        <SceneFrames handle={scene} dir={dir} count={frames} width={1200} height={960} className={css.model} />
+        <PhotoScene handle={scene} dir={dir} count={photos} width={1300} height={1200} turn="rise" path={walk} phone="(max-width: 1023px)" className={css.model} />
         <div className="relative mx-auto flex h-full max-w-content flex-col justify-between px-4 pb-14 pt-28 lg:justify-center lg:gap-10 lg:pt-32">
           <div className="lg:max-w-[28rem]">
             <h1 className="font-display text-[2.25rem] font-bold leading-[1.05] text-primary md:text-6xl">{title}</h1>

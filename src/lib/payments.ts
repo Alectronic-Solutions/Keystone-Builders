@@ -3,7 +3,7 @@ export const newHomeDraws = [
   { stage: "Foundation in and inspected", month: 2, share: 15 },
   { stage: "Frame standing", month: 4, share: 25 },
   { stage: "Roof on, windows in", month: 5, share: 20 },
-  { stage: "Brick and inside work", month: 9, share: 30 },
+  { stage: "Siding and inside work", month: 9, share: 30 },
   { stage: "Final walkthrough signed", month: 11, share: 10 },
 ];
 

@@ -1,5 +1,4 @@
-.wall { --p: 1; --w: 6rem; --h: 1.75rem; position: relative; height: calc(var(--h) * 3 + 1.1rem); overflow: hidden; margin-top: 0.5rem; }
-.brick { --k: clamp(0, (var(--p) - var(--at)) * 5, 1); position: absolute; left: calc(var(--col) * var(--w)); top: calc(var(--row) * var(--h) + 1.1rem); width: calc(var(--w) - 4px); height: calc(var(--h) - 4px); background: color-mix(in srgb, #8b3a2a, #d98a6a var(--tone)); opacity: calc(var(--k) * 4); transform: translateY(calc((1 - var(--k)) * -5rem)) rotate(calc((1 - var(--k)) * -9deg)); }
-.brick b { position: absolute; left: 0; right: 0; bottom: 100%; height: 0.8rem; background: color-mix(in srgb, #b8604a, #e8ac8c var(--tone)); transform-origin: 0 100%; transform: skewX(-48deg); }
-@media (min-width: 768px) { .wall { --w: 8.5rem; --h: 2.5rem; height: calc(var(--h) * 3 + 1.4rem); } .brick { top: calc(var(--row) * var(--h) + 1.4rem); } .brick b { height: 1.1rem; } }
-@media (min-width: 2300px) { .wall { --w: 12rem; } }
+.wall { --p: 1; --w: 6rem; --h: 2.03rem; position: relative; height: calc(var(--h) * 3 + 0.5rem); overflow: hidden; margin-top: 0.5rem; }
+.brick { --k: clamp(0, (var(--p) - var(--at)) * 5, 1); position: absolute; left: calc(var(--col) * var(--w)); top: calc(var(--row) * var(--h) + 0.5rem); width: calc(var(--w) + 1px); height: calc(var(--h) + 1px); background: var(--bricks) 0 calc(var(--pick) * 100% / 9) / 100% 1000%; opacity: calc(var(--k) * 4); transform: translateY(calc((1 - var(--k)) * -5rem)) rotate(calc((1 - var(--k)) * -9deg)); }
+@media (min-width: 768px) { .wall { --w: 8.5rem; --h: 2.87rem; } }
+@media (min-width: 2300px) { .wall { --w: 12rem; --h: 4rem; } }
