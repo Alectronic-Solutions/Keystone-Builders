@@ -114,7 +114,7 @@ export default function Footer() {
 
       {/* Bottom bar. */}
       <div className="border-t border-background/10">
-        <div className="mx-auto flex max-w-content flex-col items-start justify-between gap-3 px-4 pb-20 pt-4 text-sm text-background/85 sm:flex-row sm:pb-4 sm:text-left">
+        <div className="mx-auto flex max-w-content flex-col items-start justify-between gap-3 px-4 pb-20 pt-4 text-sm text-background/85 sm:flex-row sm:pb-20 sm:text-left min-[1600px]:pb-4">
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
