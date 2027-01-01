@@ -112,8 +112,8 @@ export const projects: Project[] = [
     year: "2023",
     summary:
       "A second-story primary suite that matches the home like it was always there.",
-    image: `${basePath}/images/home-exterior-terrace.jpg`,
-    imageAlt: "Two-story home exterior with a new upper-level addition",
+    image: `${basePath}/images/home-brick-addition.jpg`,
+    imageAlt: "Two-story brick home with a new upper-level addition",
     gallery: [
       { src: `${basePath}/images/framing-two-story.jpg`, alt: "Framing the new second story" },
       { src: `${basePath}/images/bath-dual-sink.jpg`, alt: "Spa bath with dual vanity" },

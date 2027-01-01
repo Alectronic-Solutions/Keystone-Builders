@@ -19,16 +19,16 @@ export const metadata: Metadata = {
 
 const values = [
   {
-    title: "Craftsmanship",
-    body: "We build the way we would build for our own families. Details matter, and we do not cut corners where no one is looking.",
+    title: "You see it before it is covered",
+    body: "Wiring, plumbing and framing are photographed before the drywall goes up. You keep the photos, and so does the next electrician.",
   },
   {
-    title: "Communication",
-    body: "You hear from us every week. No chasing, no guessing where your project stands.",
+    title: "A note every Friday",
+    body: "What got done, what is next, and the running total against your contract. It comes from the person running your job.",
   },
   {
-    title: "Integrity",
-    body: "We give you an honest estimate and an honest timeline, then we do what we said we would do.",
+    title: "Changes are priced first",
+    body: "If you change your mind, or we find rot behind a wall, you get a price and a new date to sign before anyone picks up a tool.",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function AboutPage() {
   return (
     <>
       <ParallaxPageHeader
-        title="One truck in 2009. Four crews now."
+        title="One truck then, four crews now"
         intro="Still family owned, still in Alder Bluff, and the owner still walks every job."
         image={`${basePath}/images/crew-working.jpg`}
         imageAlt="Keystone Builders crew at work on an Alder Bluff construction site"
@@ -63,13 +63,12 @@ export default function AboutPage() {
               </p>
               <p>
                 Today we build custom homes, additions, and commercial spaces
-                across the region. Every project still gets a dedicated project manager and
-                the same crews who built our reputation.
+                across the region. Each job has one project manager, and our four crews have
+                worked together for most of that time.
               </p>
               <p>
-                We are licensed, insured, and proud to call Alder Bluff home.
-                When you hire Keystone, you are hiring neighbors who plan to be
-                here for the long haul.
+                The owner lives four streets from the shop. If something we built
+                leaks, you know where to find us.
               </p>
             </div>
           </div>
@@ -79,8 +78,8 @@ export default function AboutPage() {
       {/* Values. */}
       <Section tone="white">
         <SectionHeading
-          title="What we stand for"
-          intro="Three things we hold each other to."
+          title="How we run a job"
+          intro="Ask any of our crews and you should hear the same three answers."
         />
         <div className="mt-12 grid gap-x-12 md:grid-cols-3">
           {values.map((value, i) => (
@@ -103,14 +102,14 @@ export default function AboutPage() {
       {/* Credentials. */}
       <Section tone="linen">
         <SectionHeading
-          title="Licensed, insured, and accountable"
+          title="The paperwork"
           intro="Ask us for the certificates and we send them the same day."
         />
         <div className="mt-10 grid gap-x-12 sm:grid-cols-2">
           {[
             { label: "License", value: site.license },
             { label: "Insurance", value: "General Liability and Workers Comp" },
-            { label: "Service area", value: `${site.serviceArea} and Merrow County` },
+            { label: "Service area", value: "Alder Bluff and Merrow County" },
             { label: "Warranty", value: `${site.warranty} workmanship warranty` },
           ].map((item, i) => (
             <Reveal

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./reveal.css";
 import "./lines.css";
+import "./scroll.css";
 import Navbar from "@/components/Navbar";
 import TrustStrip from "@/components/TrustStrip";
 import Footer from "@/components/Footer";

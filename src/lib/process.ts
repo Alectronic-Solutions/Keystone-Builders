@@ -43,7 +43,7 @@ export const processSteps: ProcessStep[] = [
     number: "03",
     title: "Build",
     description:
-      "Your dedicated project manager runs the schedule, coordinates the trades, and updates you every week.",
+      "Your project manager runs the schedule, coordinates the trades, and updates you every week.",
     duration: "Varies by project",
     activities: [
       "Site protection and a daily clean-up routine from day one",
@@ -57,7 +57,7 @@ export const processSteps: ProcessStep[] = [
     number: "04",
     title: "Walkthrough and Warranty",
     description:
-      "We complete the punch list together and stand behind the work with a written workmanship warranty.",
+      "We complete the punch list together and you get the workmanship warranty in writing.",
     duration: "1 to 2 weeks",
     activities: [
       "A room-by-room walkthrough with you and your project manager",

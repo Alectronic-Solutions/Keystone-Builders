@@ -81,7 +81,7 @@ export default function AreasPage() {
       <ParallaxPageHeader
         title="Serving the Alder Bluff area"
         intro="Keystone Builders works across four counties in northern California. If you are in or near the communities listed below, we can come to you."
-        image={`${basePath}/images/home-exterior-modern.jpg`}
+        image={`${basePath}/images/home-brick-colonial.jpg`}
         imageAlt="Finished custom home in the Alder Bluff area"
       />
 

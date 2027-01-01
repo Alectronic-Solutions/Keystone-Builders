@@ -31,7 +31,7 @@ export const services: Service[] = [
   {
     slug: "new-home-construction",
     title: "New Home Construction",
-    short: "Custom homes built to your vision, from foundation to final walkthrough.",
+    short: "Custom homes on your lot, from foundation to final walkthrough.",
     description:
       "We build custom homes from the ground up, handling site work, foundations, framing, and finishes under one roof. You get one accountable team from the first shovel to the day you get your keys.",
     image: img("home-exterior-modern"),
@@ -54,7 +54,7 @@ export const services: Service[] = [
       { title: "Preconstruction and budgeting", body: "Site evaluation, a line-item budget, and a schedule before any contract is signed." },
       { title: "Design coordination", body: "We work with your architect, or introduce you to one we trust, and price drawings as they develop." },
       { title: "Permits and engineering", body: "Zoning, building permits, and structural engineering handled by our office." },
-      { title: "Site work and foundations", body: "Excavation, utilities, footings, and waterproofing done right the first time." },
+      { title: "Site work and foundations", body: "Excavation, utilities, footings, and waterproofing inspected before anything is built on top of them." },
       { title: "Framing and exterior shell", body: "Our own framing crews, high-performance windows, and a tight building envelope." },
       { title: "Interior finishes", body: "Cabinetry, tile, trim, and paint with a selections schedule so choices never hold up the build." },
     ],
@@ -62,12 +62,12 @@ export const services: Service[] = [
       { label: "Typical timeline", value: "9 to 14 months" },
       { label: "Typical investment", value: "$650K to $2M+" },
       { label: "Warranty", value: "2-year workmanship" },
-      { label: "Your point of contact", value: "One dedicated PM" },
+      { label: "Your point of contact", value: "One project manager" },
     ],
     gallery: [
       { src: img("foundation-crew"), alt: "Crew setting footings for a new home" },
       { src: img("framing-wood-house"), alt: "Two-story home framing completed" },
-      { src: img("home-exterior-terrace"), alt: "Finished home exterior with a terrace" },
+      { src: img("home-brick-addition"), alt: "Finished two-story brick home" },
     ],
     faqs: [
       { q: "Do I need my own architect?", a: "Either works. Many clients bring plans; others ask us to introduce them to an architect we have built with before. Either way we price the design as it develops so there are no surprises at bid time." },
@@ -138,8 +138,8 @@ export const services: Service[] = [
       "Garage and porch builds",
       "Structural engineering",
     ],
-    heroImage: img("home-exterior-terrace"),
-    heroImageAlt: "Home with a newly built upper-level addition and terrace",
+    heroImage: img("home-brick-addition"),
+    heroImageAlt: "Brick home with a second-story addition",
     heroIntro:
       "Second stories, primary suites, and in-law spaces that add room without making your home look added on to.",
     overview: [
@@ -158,7 +158,7 @@ export const services: Service[] = [
       { label: "Typical timeline", value: "4 to 7 months" },
       { label: "Typical investment", value: "$150K to $500K+" },
       { label: "Warranty", value: "2-year workmanship" },
-      { label: "Your point of contact", value: "One dedicated PM" },
+      { label: "Your point of contact", value: "One project manager" },
     ],
     gallery: [
       { src: img("framing-two-story"), alt: "Framing a new second story" },

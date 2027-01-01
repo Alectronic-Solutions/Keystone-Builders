@@ -146,11 +146,11 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       {/* Related case studies. */}
       {related.length > 0 && (
         <Section tone={comparison ? "linen" : "white"}>
-          <SectionHeading title="Related projects" intro="Case studies with scope, timeline, and budget." />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHeading title={related.length === 1 ? "A project like yours" : "Related projects"} intro="What was built, how long it took, and what it cost." />
+          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">
             {related.map((project, i) => (
-              <Reveal key={project.slug} delay={i * 0.08} className="h-full">
-                <ProjectCard project={project} />
+              <Reveal key={project.slug} delay={i * 0.08} className={related.length === 1 ? "sm:col-span-2" : "h-full"}>
+                <ProjectCard project={project} wide={related.length === 1} />
               </Reveal>
             ))}
           </div>

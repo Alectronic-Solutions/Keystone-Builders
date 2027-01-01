@@ -21,8 +21,8 @@ export default function ProjectsPage() {
     <>
       <ParallaxPageHeader
         title="Projects across the Alder Bluff area"
-        intro="A selection of recent homes, remodels, and commercial builds. Each one delivered on the scope and schedule we committed to."
-        image={`${basePath}/images/home-exterior-glass.jpg`}
+        intro="A selection of recent homes, remodels, and commercial builds. Each one lists what it cost and how long it took."
+        image={`${basePath}/images/home-brick-finished.jpg`}
         imageAlt="Modern custom home completed by Keystone Builders in Alder Bluff"
       />
 
