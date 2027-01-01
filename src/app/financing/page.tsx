@@ -4,6 +4,7 @@ import ParallaxPageHeader from "@/components/ParallaxPageHeader";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
+import PaymentSlider from "@/components/PaymentSlider";
 import Button from "@/components/Button";
 import CTASection from "@/components/CTASection";
 import { newHomeDraws, remodelDraws } from "@/lib/payments";
@@ -56,6 +57,10 @@ export default function FinancingPage() {
             </Reveal>
           ))}
         </ul>
+      </Section>
+
+      <Section tone="primary">
+        <PaymentSlider />
       </Section>
 
       <Section tone="white">

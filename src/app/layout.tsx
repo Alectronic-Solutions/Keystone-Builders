@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./reveal.css";
 import Navbar from "@/components/Navbar";
 import TrustStrip from "@/components/TrustStrip";
 import Footer from "@/components/Footer";

@@ -56,8 +56,6 @@ export default function ContactPage() {
       <ParallaxPageHeader
         title="Request your free estimate"
         intro="Tell us about your project and we will follow up to schedule a site visit. Most estimates go out within a few business days."
-        image={`${basePath}/images/foundation-crew.jpg`}
-        imageAlt="Keystone Builders crew setting foundations on a Pittsburgh job site"
       />
 
       <div className="bg-background">

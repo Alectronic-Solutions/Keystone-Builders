@@ -52,8 +52,8 @@ export default function CareersPage() {
       <ParallaxPageHeader
         title="Build your career with Keystone"
         intro="We are a builder that keeps its crews. If you take pride in your work and want to do it alongside people who do too, we would like to meet you."
-        image={`${basePath}/images/crew-working.jpg`}
-        imageAlt="Keystone Builders crew at work on a job site"
+        image={`${basePath}/images/hero-construction-site.jpg`}
+        imageAlt="A Keystone Builders house going up on a job site"
       />
 
       <Section tone="linen">
