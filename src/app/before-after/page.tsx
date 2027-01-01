@@ -12,7 +12,7 @@ import { basePath, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Before and After",
   description:
-    "Drag the slider to see kitchens and bathrooms across Greater Pittsburgh before and after a Keystone Builders remodel.",
+    "Drag the slider to see kitchens and bathrooms across the Alder Bluff area before and after a Keystone Builders remodel.",
   alternates: { canonical: `${site.url}/before-after/` },
 };
 

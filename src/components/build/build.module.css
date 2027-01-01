@@ -24,3 +24,5 @@
   .words > * { max-width: 47vw; }
   .words h1 { font-size: 2.25rem; }
 }
+/* A tablet held upright: the photo starts right under the buttons. */
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 900px) { .model { inset: 30rem 0 0; } }

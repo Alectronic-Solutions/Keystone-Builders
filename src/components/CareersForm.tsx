@@ -48,7 +48,7 @@ export default function CareersForm({ positions }: { positions: string[] }) {
           </div>
           <div>
             <label htmlFor="job-phone" className={labelBase}>Phone<Required /></label>
-            <input id="job-phone" name="phone" type="tel" required autoComplete="tel" className={inputBase} placeholder="(412) 555-0123" />
+            <input id="job-phone" name="phone" type="tel" required autoComplete="tel" className={inputBase} placeholder="(209) 555-0123" />
           </div>
         </div>
 

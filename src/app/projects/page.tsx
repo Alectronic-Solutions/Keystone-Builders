@@ -10,7 +10,7 @@ import { projects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Custom homes, remodels, additions, and commercial projects built by Keystone Builders across Greater Pittsburgh.",
+    "Custom homes, remodels, additions, and commercial projects built by Keystone Builders across the Alder Bluff area.",
   alternates: {
     canonical: `${site.url}/projects/`,
   },
@@ -20,10 +20,10 @@ export default function ProjectsPage() {
   return (
     <>
       <ParallaxPageHeader
-        title="Projects across Greater Pittsburgh"
+        title="Projects across the Alder Bluff area"
         intro="A selection of recent homes, remodels, and commercial builds. Each one delivered on the scope and schedule we committed to."
         image={`${basePath}/images/home-exterior-glass.jpg`}
-        imageAlt="Modern custom home completed by Keystone Builders in Pittsburgh"
+        imageAlt="Modern custom home completed by Keystone Builders in Alder Bluff"
       />
 
       <div className="bg-background">

@@ -1,4 +1,4 @@
-// Areas We Serve: Pittsburgh suburb list for local SEO with a map embed.
+// Areas We Serve: Alder Bluff suburb list for local SEO with a map embed.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { basePath } from "@/lib/site";
@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Areas We Serve",
   description:
-    "Keystone Builders serves homeowners and businesses across Greater Pittsburgh, including Allegheny, Butler, Westmoreland, and Washington counties.",
+    "Keystone Builders serves homeowners and businesses across the Alder Bluff area, including Merrow, Tilden, Easterling, and Vance counties.",
   alternates: {
     canonical: `${site.url}/areas/`,
   },
@@ -20,57 +20,57 @@ export const metadata: Metadata = {
 
 const counties = [
   {
-    name: "Allegheny County",
+    name: "Merrow County",
     communities: [
-      "Pittsburgh",
-      "Shadyside",
-      "Squirrel Hill",
-      "Mount Lebanon",
-      "Fox Chapel",
-      "Sewickley",
-      "Upper St. Clair",
-      "Bethel Park",
-      "North Hills",
-      "McCandless",
-      "Gibsonia",
-      "Wexford",
-      "Ross Township",
+      "Alder Bluff",
+      "Orchard Heights",
+      "Hawk Hill",
+      "Mount Sorrel",
+      "Fox Hollow",
+      "Ferry Landing",
+      "Upper Marsh Road",
+      "Alder Park",
+      "North Bluff",
+      "Denby",
+      "Gilt Creek",
+      "Weller",
+      "Rossmoor Flat",
     ],
   },
   {
-    name: "Butler County",
+    name: "Tilden County",
     communities: [
-      "Cranberry Township",
-      "Mars",
-      "Valencia",
-      "Zelienople",
-      "Butler",
-      "Saxonburg",
-      "Adams Township",
+      "Tilden Grove",
+      "Marrow Creek",
+      "Vine Hill",
+      "Tilden",
+      "Cold Ford",
+      "Saxon Ridge",
+      "Oak Station",
     ],
   },
   {
-    name: "Westmoreland County",
+    name: "Easterling County",
     communities: [
-      "Murrysville",
-      "Penn Township",
-      "Harrison City",
-      "Greensburg",
-      "Latrobe",
-      "Irwin",
-      "North Huntingdon",
+      "Easterly",
+      "Pen Meadow",
+      "Harrow City",
+      "Greenbank",
+      "Lattimer Springs",
+      "Irving Flat",
+      "North Fork",
     ],
   },
   {
-    name: "Washington County",
+    name: "Vance County",
     communities: [
-      "Peters Township",
-      "Canonsburg",
-      "McMurray",
-      "Cecil Township",
-      "South Fayette",
-      "Bridgeville",
-      "Washington",
+      "Petty Crossing",
+      "Cannon Wells",
+      "Murray Bend",
+      "Cedar Mill",
+      "South Vance",
+      "Bridge End",
+      "Vance",
     ],
   },
 ];
@@ -79,10 +79,10 @@ export default function AreasPage() {
   return (
     <>
       <ParallaxPageHeader
-        title="Serving Greater Pittsburgh"
-        intro="Keystone Builders works across four counties in southwestern Pennsylvania. If you are in or near the communities listed below, we can come to you."
+        title="Serving the Alder Bluff area"
+        intro="Keystone Builders works across four counties in northern California. If you are in or near the communities listed below, we can come to you."
         image={`${basePath}/images/home-exterior-modern.jpg`}
-        imageAlt="Finished custom home in the Greater Pittsburgh area"
+        imageAlt="Finished custom home in the Alder Bluff area"
       />
 
       {/* County grids. */}
@@ -90,7 +90,7 @@ export default function AreasPage() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <CountyMap />
           <div>
-            <SectionHeading title="Four counties, one crew list" intro="Most jobs are within an hour of downtown Pittsburgh." />
+            <SectionHeading title="Four counties, one crew list" intro="Most jobs are within an hour of downtown Alder Bluff." />
             <p className="mt-6 text-ink-soft">
               Just outside the lines?{" "}
               <Link href="/contact" className="font-semibold text-rust underline underline-offset-4">Ask anyway</Link>. For a big enough job we travel.

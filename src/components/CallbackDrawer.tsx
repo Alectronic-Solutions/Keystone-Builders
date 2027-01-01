@@ -119,7 +119,7 @@ export default function CallbackDrawer({ open, onClose }: DrawerProps) {
                       <span className="sr-only"> required</span>
                     </label>
                     <input id="cb-phone" name="phone" type="tel" required autoComplete="tel"
-                      className={inputBase} placeholder="(412) 555-0123" />
+                      className={inputBase} placeholder="(209) 555-0123" />
                   </div>
 
                   <div>

@@ -11,7 +11,7 @@ import { site, basePath } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Keystone Builders is a family-owned general contractor serving Greater Pittsburgh since 2009.",
+    "Keystone Builders is a family-owned general contractor serving the Alder Bluff area since 2009.",
   alternates: {
     canonical: `${site.url}/about/`,
   },
@@ -37,9 +37,9 @@ export default function AboutPage() {
     <>
       <ParallaxPageHeader
         title="One truck in 2009. Four crews now."
-        intro="Still family owned, still in Pittsburgh, and the owner still walks every job."
+        intro="Still family owned, still in Alder Bluff, and the owner still walks every job."
         image={`${basePath}/images/crew-working.jpg`}
-        imageAlt="Keystone Builders crew at work on a Pittsburgh construction site"
+        imageAlt="Keystone Builders crew at work on an Alder Bluff construction site"
       />
 
       {/* Story. */}
@@ -67,7 +67,7 @@ export default function AboutPage() {
                 the same crews who built our reputation.
               </p>
               <p>
-                We are licensed, insured, and proud to call Pittsburgh home.
+                We are licensed, insured, and proud to call Alder Bluff home.
                 When you hire Keystone, you are hiring neighbors who plan to be
                 here for the long haul.
               </p>
@@ -110,7 +110,7 @@ export default function AboutPage() {
           {[
             { label: "License", value: site.license },
             { label: "Insurance", value: "General Liability and Workers Comp" },
-            { label: "Service area", value: `${site.serviceArea} and Allegheny County` },
+            { label: "Service area", value: `${site.serviceArea} and Merrow County` },
             { label: "Warranty", value: `${site.warranty} workmanship warranty` },
           ].map((item, i) => (
             <Reveal

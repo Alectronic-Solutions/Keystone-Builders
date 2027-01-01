@@ -12,7 +12,7 @@ import { basePath, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Answers about pricing, payments, timelines, permits, and warranty from Keystone Builders, a licensed general contractor in Greater Pittsburgh.",
+    "Answers about pricing, payments, timelines, permits, and warranty from Keystone Builders, a licensed general contractor in the Alder Bluff area.",
   alternates: { canonical: `${site.url}/faq/` },
 };
 

@@ -11,7 +11,7 @@ import { services } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "New home construction, remodeling, additions, and commercial construction across Greater Pittsburgh.",
+    "New home construction, remodeling, additions, and commercial construction across the Alder Bluff area.",
   alternates: {
     canonical: `${site.url}/services/`,
   },

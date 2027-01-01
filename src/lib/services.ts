@@ -48,7 +48,7 @@ export const services: Service[] = [
       "Ground-up custom homes on your lot, built by one accountable team from the first survey stake to the day you get your keys.",
     overview: [
       "Building a home is the largest project most families ever take on. We keep it manageable by putting one project manager in charge from preconstruction to closeout, and by doing the core carpentry with our own crews instead of a chain of subcontractors.",
-      "Pittsburgh lots are rarely flat or simple. We regularly build on hillsides, narrow city parcels, and wooded sites, and we plan grading, drainage, and foundations around the ground you actually have.",
+      "Alder Bluff lots are rarely flat or simple. We regularly build on hillsides, narrow city parcels, and wooded sites, and we plan grading, drainage, and foundations around the ground you actually have.",
     ],
     included: [
       { title: "Preconstruction and budgeting", body: "Site evaluation, a line-item budget, and a schedule before any contract is signed." },
@@ -71,17 +71,17 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "Do I need my own architect?", a: "Either works. Many clients bring plans; others ask us to introduce them to an architect we have built with before. Either way we price the design as it develops so there are no surprises at bid time." },
-      { q: "Can you build on a sloped lot?", a: "Yes, and in Pittsburgh we do it often. Stepped foundations, retaining walls, and drainage planning are part of our standard preconstruction review." },
+      { q: "Can you build on a sloped lot?", a: "Yes, and in Alder Bluff we do it often. Stepped foundations, retaining walls, and drainage planning are part of our standard preconstruction review." },
       { q: "How are payments structured?", a: "Payments follow construction milestones such as foundation, framing, and drywall, so you only pay for work that is complete and inspected." },
     ],
-    projectSlugs: ["shadyside-modern-custom-home", "cranberry-township-new-build"],
+    projectSlugs: ["orchard-heights-modern-custom-home", "tilden-grove-new-build"],
   },
   {
     slug: "remodeling",
     title: "Remodeling and Renovations",
     short: "Kitchens, baths, and whole-home remodels that change how you live.",
     description:
-      "From a single kitchen to a full gut renovation, we modernize older Pittsburgh homes while respecting what makes them special. We protect your home, keep the site clean, and finish what we start.",
+      "From a single kitchen to a full gut renovation, we modernize older Alder Bluff homes while respecting what makes them special. We protect your home, keep the site clean, and finish what we start.",
     image: img("kitchen-white-island"),
     imageAlt: "Renovated modern kitchen with a large island and marble backsplash",
     features: [
@@ -93,7 +93,7 @@ export const services: Service[] = [
     heroImage: img("kitchen-white-island"),
     heroImageAlt: "Renovated kitchen with a large white island",
     heroIntro:
-      "Kitchens, baths, and whole-home renovations for older Pittsburgh houses, done cleanly and on a schedule you can plan your life around.",
+      "Kitchens, baths, and whole-home renovations for older Alder Bluff houses, done cleanly and on a schedule you can plan your life around.",
     overview: [
       "Remodeling an occupied home takes a different kind of discipline than new construction. We seal off work areas, protect floors and finishes, and clean up every day so your home stays livable while we work.",
       "Many of the homes we renovate are 80 to 120 years old. We open walls expecting surprises, budget a sensible contingency up front, and talk through options with you before anything changes the scope.",
@@ -122,7 +122,7 @@ export const services: Service[] = [
       { q: "What happens if you find a problem inside the walls?", a: "We stop, show you what we found with photos, and give you a written price and options before any extra work begins." },
       { q: "Do you handle design, or do I need a designer?", a: "Our team handles layout and selections for most kitchens and baths. For larger whole-home projects we partner with an independent designer." },
     ],
-    projectSlugs: ["brookline-whole-home-renovation", "dormont-kitchen-remodel", "squirrel-hill-kitchen-remodel"],
+    projectSlugs: ["mill-street-whole-home-renovation", "denby-kitchen-remodel", "hawk-hill-kitchen-remodel"],
   },
   {
     slug: "additions",
@@ -144,7 +144,7 @@ export const services: Service[] = [
       "Second stories, primary suites, and in-law spaces that add room without making your home look added on to.",
     overview: [
       "A good addition is invisible from the curb. We match rooflines, siding, brick, and interior trim so the new space reads as part of the original house, inside and out.",
-      "Additions involve structure, zoning, and tying new systems into old ones. Our project managers coordinate the engineer, the township, and every trade so you have one point of contact through all of it.",
+      "Additions involve structure, zoning, and tying new systems into old ones. Our project managers coordinate the engineer, the building department, and every trade so you have one point of contact through all of it.",
     ],
     included: [
       { title: "Feasibility and zoning review", body: "Setbacks, height limits, and variance needs checked before design begins." },
@@ -166,11 +166,11 @@ export const services: Service[] = [
       { src: img("bath-timber"), alt: "Primary suite bath with timber accents" },
     ],
     faqs: [
-      { q: "Do I need a variance for an addition?", a: "Sometimes. We review your lot against township setbacks and height limits during feasibility and handle the variance process if one is needed." },
+      { q: "Do I need a variance for an addition?", a: "Sometimes. We review your lot against city and county setbacks and height limits during feasibility and handle the variance process if one is needed." },
       { q: "Can you add a second story to my house?", a: "Often, yes. An engineer checks the existing foundation and framing first, and we design any reinforcement into the plan." },
       { q: "Will the addition match my house?", a: "That is the goal of every addition we build. We source matching materials and carry interior trim and flooring through so the new rooms match the old ones." },
     ],
-    projectSlugs: ["mount-lebanon-master-suite"],
+    projectSlugs: ["mount-sorrel-master-suite"],
   },
   {
     slug: "commercial",
@@ -196,7 +196,7 @@ export const services: Service[] = [
     ],
     included: [
       { title: "Preconstruction and value engineering", body: "Budget reviews that protect the design intent while keeping costs on target." },
-      { title: "Permitting and inspections", body: "City of Pittsburgh and township permits, inspections, and occupancy sign-off." },
+      { title: "Permitting and inspections", body: "City of Alder Bluff and county permits, inspections, and occupancy sign-off." },
       { title: "Tenant improvements", body: "Office and retail fit-outs inside existing shells, from demo to furniture-ready." },
       { title: "Restaurant build-outs", body: "Kitchen infrastructure, venting, and finishes coordinated with your equipment supplier." },
       { title: "Occupied-building work", body: "After-hours scheduling and protection plans for active properties." },
@@ -215,10 +215,10 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "Can you work around our business hours?", a: "Yes. We regularly schedule noisy work after hours or on weekends and keep occupied areas clean and safe during the day." },
-      { q: "Do you handle permits with the City of Pittsburgh?", a: "Our office manages permit applications, inspections, and occupancy sign-off with the city and surrounding townships." },
+      { q: "Do you handle permits with the City of Alder Bluff?", a: "Our office manages permit applications, inspections, and occupancy sign-off with the city and surrounding counties." },
       { q: "Can you work with our architect?", a: "Absolutely. Most of our commercial work is design-bid-build with an outside architect, and we are happy to join early for budget input." },
     ],
-    projectSlugs: ["strip-district-office-buildout"],
+    projectSlugs: ["warehouse-district-office-buildout"],
   },
 ];
 

@@ -14,11 +14,11 @@ export const faqGroups: { title: string; faqs: Faq[] }[] = [
       },
       {
         q: "Which areas do you serve?",
-        a: "We build throughout Allegheny, Butler, Westmoreland, and Washington counties. If you are near the edge of that area, call us and we will let you know.",
+        a: "We build throughout Merrow, Tilden, Easterling, and Vance counties. If you are near the edge of that area, call us and we will let you know.",
       },
       {
         q: "Are you licensed and insured?",
-        a: `Yes. We hold a Pennsylvania Home Improvement Contractor license (${site.license}), carry general liability coverage, and maintain workers compensation insurance on every crew member who steps onto your property.`,
+        a: `Yes. We hold a California contractor license (${site.license}), carry general liability coverage, and maintain workers compensation insurance on every crew member who steps onto your property.`,
       },
       {
         q: "Is there a minimum project size?",
@@ -64,7 +64,7 @@ export const faqGroups: { title: string; faqs: Faq[] }[] = [
       },
       {
         q: "Who pulls the permits?",
-        a: "We do. Our office handles permit applications, inspections, and final sign-off with your township or the City of Pittsburgh.",
+        a: "We do. Our office handles permit applications, inspections, and final sign-off with your county or the City of Alder Bluff.",
       },
     ],
   },

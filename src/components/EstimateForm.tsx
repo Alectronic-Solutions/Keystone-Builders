@@ -98,7 +98,7 @@ export default function EstimateForm() {
           <div>
             <label htmlFor="est-phone" className={labelBase}>Phone<Required /></label>
             <input id="est-phone" name="phone" type="tel" required autoComplete="tel"
-              className={inputBase} placeholder="(412) 555-0123" />
+              className={inputBase} placeholder="(209) 555-0123" />
           </div>
         </div>
 

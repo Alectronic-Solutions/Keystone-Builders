@@ -11,7 +11,7 @@ import { basePath, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Join Keystone Builders. We hire carpenters, project managers, and apprentices across Greater Pittsburgh, with year-round work and real benefits.",
+    "Join Keystone Builders. We hire carpenters, project managers, and apprentices across the Alder Bluff area, with year-round work and real benefits.",
   alternates: { canonical: `${site.url}/careers/` },
 };
 
@@ -26,7 +26,7 @@ const positions = [
   {
     title: "Lead Carpenter",
     type: "Full time",
-    location: "Greater Pittsburgh job sites",
+    location: "Alder Bluff area job sites",
     body: "Run a small crew on residential remodels and additions. You read plans, lay out work, and hold the quality bar from framing through trim.",
     needs: ["7+ years of residential carpentry", "Experience leading a crew", "Valid driver's license"],
   },
@@ -40,7 +40,7 @@ const positions = [
   {
     title: "Carpenter Apprentice",
     type: "Full time",
-    location: "Greater Pittsburgh job sites",
+    location: "Alder Bluff area job sites",
     body: "Learn the trade alongside our lead carpenters. We teach framing, finish work, and job site safety from day one.",
     needs: ["Reliable transportation", "Basic hand tools", "A strong work ethic and willingness to learn"],
   },

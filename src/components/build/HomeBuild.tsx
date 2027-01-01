@@ -43,7 +43,7 @@ export default function HomeBuild() {
               You only pay for what&rsquo;s built
             </h1>
             <p className="mt-4 max-w-md text-base leading-relaxed text-ink md:text-lg">
-              Custom homes, additions and remodels around Pittsburgh. Each payment comes due after its stage is finished and inspected.
+              Custom homes, additions and remodels around Alder Bluff. Each payment comes due after its stage is finished and inspected.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="/contact" variant="primary">Get a written estimate</Button>

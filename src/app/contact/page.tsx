@@ -1,4 +1,4 @@
-// Contact page: estimate request form, contact details, and a Pittsburgh service area map.
+// Contact page: estimate request form, contact details, and an Alder Bluff service area map.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { basePath } from "@/lib/site";
@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Request a free estimate from Keystone Builders, serving Greater Pittsburgh.",
+    "Request a free estimate from Keystone Builders, serving the Alder Bluff area.",
   alternates: {
     canonical: `${site.url}/contact/`,
   },
@@ -37,7 +37,7 @@ const contactDetails = [
     label: "Service area",
     value: (
       <span className="text-ink-soft">
-        {site.serviceArea} and Allegheny County.{" "}
+        {site.serviceArea} and Merrow County.{" "}
         <Link href="/areas" className="font-semibold text-rust underline underline-offset-2 hover:text-primary">
           See all areas
         </Link>

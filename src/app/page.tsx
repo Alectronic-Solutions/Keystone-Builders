@@ -11,12 +11,12 @@ import { getProject } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  description: "General contractor in Greater Pittsburgh. Custom homes, remodels, additions and commercial construction, paid for stage by stage.",
+  description: "General contractor in the Alder Bluff area. Custom homes, remodels, additions and commercial construction, paid for stage by stage.",
   alternates: { canonical: `${site.url}/` },
 };
 
 export default function Home() {
-  const kitchen = getProject("dormont-kitchen-remodel")!;
+  const kitchen = getProject("denby-kitchen-remodel")!;
   const shot = kitchen.comparisons![0];
   return (
     <>
@@ -32,11 +32,11 @@ export default function Home() {
         <div className="mx-auto grid max-w-content gap-10 px-4 py-16 md:py-28 lg:grid-cols-[1.7fr_1fr] lg:items-center lg:gap-16">
           <BeforeAfterSlider before={shot.before} after={shot.after} />
           <div>
-            <h2 className="font-display text-4xl font-bold leading-[1.06] text-primary md:text-5xl">Eight weeks in Dormont</h2>
+            <h2 className="font-display text-4xl font-bold leading-[1.06] text-primary md:text-5xl">Eight weeks in Denby</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">{kitchen.challenge}</p>
             <p className="mt-4 text-lg font-semibold text-primary">{kitchen.value}, and the family lived at home the whole time.</p>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-              <Link className="text-rust underline underline-offset-4" href="/projects/dormont-kitchen-remodel">Read how it went</Link>
+              <Link className="text-rust underline underline-offset-4" href="/projects/denby-kitchen-remodel">Read how it went</Link>
               <Link className="text-rust underline underline-offset-4" href="/before-after">More before and after</Link>
             </p>
           </div>
