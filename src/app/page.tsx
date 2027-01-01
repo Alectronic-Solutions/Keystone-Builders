@@ -2,6 +2,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HomeBuild from "@/components/build/HomeBuild";
+import { OpeningVideo } from "@/components/home/OpeningVideo";
+import Button from "@/components/Button";
 import ServiceList from "@/components/ServiceList";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import Promises from "@/components/home/Promises";
@@ -20,7 +22,24 @@ export default function Home() {
   const shot = kitchen.comparisons![0];
   return (
     <>
-      <HomeBuild />
+      <section className="opening" aria-labelledby="hero-heading">
+        <OpeningVideo />
+        <div className="opening-words">
+          <h1 id="hero-heading" className="font-display text-[2.75rem] font-bold leading-[1.02] text-primary sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+            You only pay for what&rsquo;s built
+          </h1>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-ink md:text-xl md:leading-relaxed">
+            Custom homes, additions and remodels around Alder Bluff. Each payment comes due after its stage is finished and inspected.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button href="/contact" variant="primary">Get a written estimate</Button>
+            <Button href="/projects" variant="outline">See our work</Button>
+          </div>
+        </div>
+      </section>
+      <div className="follow">
+        <HomeBuild />
+      </div>
       <section className="bg-white">
         <div className="mx-auto max-w-content px-4 py-16 md:py-28">
           <h2 className="mb-10 max-w-3xl font-display text-4xl font-bold leading-[1.04] text-primary md:mb-14 md:text-6xl">How long, and how much</h2>

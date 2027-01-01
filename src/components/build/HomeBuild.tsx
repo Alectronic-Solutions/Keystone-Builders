@@ -1,8 +1,7 @@
 "use client";
 
-// HomeBuild: the opening. A house goes up as you scroll, next to what you would have paid by then.
+// HomeBuild: right under the opening film. A house goes up as you scroll, next to what you would have paid by then.
 import { useCallback, useRef, useState } from "react";
-import Button from "@/components/Button";
 import { newHomeDraws } from "@/lib/payments";
 import type { Path } from "@/lib/photo-gl";
 import { PhotoScene, type PhotoHandle } from "./PhotoScene";
@@ -36,19 +35,15 @@ export default function HomeBuild() {
   return (
     <section ref={track} className={css.track}>
       <div ref={stage} className={css.stage}>
-        <PhotoScene handle={scene} dir="house" count={4} width={1300} height={1200} turn="rise" path={walk} phone="(max-width: 1023px)" className={css.model} />
+        <PhotoScene lazy handle={scene} dir="house" count={4} width={1300} height={1200} turn="rise" path={walk} phone="(max-width: 1023px)" className={css.model} />
         <div className={`relative mx-auto flex h-full max-w-content flex-col justify-between px-4 pb-12 pt-28 lg:justify-center lg:gap-10 lg:pb-10 lg:pt-32 ${css.words}`}>
           <div className="lg:max-w-[30rem]">
-            <h1 className="font-display text-[2.5rem] font-bold leading-[1.02] text-primary sm:text-6xl lg:text-7xl">
-              You only pay for what&rsquo;s built
-            </h1>
+            <h2 className="font-display text-[2.35rem] font-bold leading-[1.04] text-primary sm:text-5xl lg:text-6xl">
+              Watch one go up, and what it costs by then
+            </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-ink md:text-lg">
-              Custom homes, additions and remodels around Alder Bluff. Each payment comes due after its stage is finished and inspected.
+              Keep scrolling. The bar below only moves when a stage is done.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/contact" variant="primary">Get a written estimate</Button>
-              <Button href="/projects" variant="outline" className="max-sm:hidden">See our work</Button>
-            </div>
           </div>
           <div className="mr-16 bg-white p-4 sm:mr-0 sm:w-[24rem] lg:p-6">
             <p className="flex items-baseline justify-between gap-4 text-primary">

@@ -1,0 +1,45 @@
+/* Home page opening: words on linen, the job site film in a tall window beside them that widens as you leave. */
+.opening { position: relative; isolation: isolate; overflow: clip; }
+.opening-film { position: absolute; inset: 0; z-index: -2; overflow: clip; }
+.opening-film :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.opening-film video { opacity: 0; transition: opacity 0.5s; }
+.opening-film video[data-on] { opacity: 1; }
+.opening-pause { position: absolute; z-index: 5; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; }
+.opening :is(h1, .opening-words p) { text-wrap: balance; }
+.opening { display: flex; flex-direction: column; min-height: max(32rem, 100svh - var(--sample-bar, 0px) - 2rem); background: #f5f1eb; }
+.opening-film { position: relative; inset: auto; z-index: 0; flex: 1; min-height: 17rem; margin-top: 5rem; }
+.opening-words { padding: 1.75rem 1rem 2rem; }
+.opening-pause { top: 6rem; right: 1rem; border-radius: 6px; background: #1c2b3a; color: #fff; }
+@media (min-width: 1024px) {
+  .opening { justify-content: center; }
+  .opening-film { position: absolute; z-index: -2; margin: 0; inset: 0 0 0 50%; }
+  .opening-words { padding: 7rem 0 3rem; width: min(37rem, 46vw); margin-left: max(1.5rem, calc(50vw - 39rem)); }
+  .opening-pause { top: auto; right: 1.5rem; bottom: 5.5rem; }
+}
+.follow { background: #eef1f2; }
+/* The scroll scene under the film arrives as it enters the screen. Firefox and reduced motion get it finished. */
+.follow { view-timeline: --follow; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .follow > * { animation: follow-in ease-out both; animation-timeline: --follow; animation-range: entry 0% entry 60%; }
+    .opening { view-timeline: --opening; }
+    .opening-film { animation: film-out linear both; animation-timeline: --opening; animation-range: exit 0% exit 100%; }
+  }
+}
+@keyframes follow-in { from { opacity: 0; } }
+@keyframes film-out { to { left: 30%; } }
+/* Short laptop screens. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .opening-words h1 { font-size: 3.4rem !important; }
+  .opening-words { padding-top: 7rem; padding-bottom: 2rem; }
+  .opening-words p { margin-top: 0.9rem; }
+}
+/* A phone on its side. */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .opening { min-height: 20rem; }
+  .opening-words h1 { font-size: 2.5rem !important; }
+  .opening { flex-direction: row; align-items: center; }
+  .opening-film { position: absolute; z-index: -2; margin: 0; inset: 0 0 0 54%; height: auto; min-height: 0; }
+  .opening-words { width: 54% !important; max-width: none; margin: 0 !important; padding-block: 8.25rem 1.25rem; padding-right: 1.25rem; }
+  .opening-words h1 { font-size: 2.1rem !important; }
+}

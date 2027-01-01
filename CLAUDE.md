@@ -44,3 +44,7 @@ what a $5K-$8K contractor web presence looks like.
 - No stock-photo hero — use a construction site image or video
 - License number displayed in trust bar and footer
 - FormSubmit action URL: https://formsubmit.co/YOUR_EMAIL
+
+## The opening video
+
+`src/components/home/OpeningVideo.tsx` plays `public/video/opening.mp4` (and `opening-p.mp4`, an upright cut for phones) behind the home page heading. The first frame is a plain picture (`opening.avif`), so the page is complete without the video. It loads after the page, pauses off screen, has a pause button, and never loads with reduced motion or data saver. Layout is in `opening.css` beside it. The scroll scene sits right below in a `.follow` wrapper that fades it in.
