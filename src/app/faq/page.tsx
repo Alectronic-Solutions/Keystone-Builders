@@ -54,7 +54,7 @@ export default function FaqPage() {
 
           <div className="space-y-14">
             {faqGroups.map((group) => (
-              <section key={group.title} id={anchor(group.title)} className="scroll-mt-28">
+              <section key={group.title} id={anchor(group.title)}>
                 <Reveal>
                   <h2 className="font-display text-2xl font-bold text-primary md:text-3xl">{group.title}</h2>
                 </Reveal>

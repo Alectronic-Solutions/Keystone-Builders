@@ -12,6 +12,7 @@ import { site, basePath } from "@/lib/site";
 import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
+import ThankYou from '@/components/ThankYou';
 
 // Display face for headings; body face for all UI text (per CLAUDE.md).
 const playfair = localFont({
@@ -91,7 +92,7 @@ export default function RootLayout({
         {/* Skip link: hidden until focused via keyboard, then slides in. */}
         <a
           href="#main-content"
-          className="fixed left-4 top-4 z-[9999] -translate-y-24 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-primary shadow-lg transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[9999] -translate-y-24 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-primary shadow-lg motion-safe:transition-transform focus:translate-y-0"
         >
           Skip to main content
         </a>
@@ -102,7 +103,8 @@ export default function RootLayout({
           <main id="main-content" className="flex-1">{children}</main>
           <Footer />
           <DemoNotice />
-          <DemoChat
+          <ThankYou />
+        <DemoChat
             site="keystone-builders"
             name={site.name}
             note="Keystone Builders is a made-up company. Answers come from an AI."
@@ -110,7 +112,7 @@ export default function RootLayout({
             starters={["What does a kitchen remodel cost?", "When do I pay?", "Do you work in Tilden Grove?"]}
             base={basePath}
             pages={{ "/contact": "the estimate form", "/services": "the Services page", "/financing": "the Financing page", "/areas": "the list of areas we serve", "/faq": "the Questions page", "/warranty": "the Warranty page", "/process": "the Process page", "/projects": "the Projects page" }}
-            theme={{ "--chat-main": "#8b3a2a", "--chat-on-main": "#ffffff", "--chat-paper": "#eef1f2", "--chat-card": "#ffffff", "--chat-ink": "#1c2b3a", "--chat-line": "#c5cdd2", "--chat-radius": "4px", "--chat-font": "var(--font-sans), sans-serif", "--chat-head-font": "var(--font-display), serif", "--chat-lift": "0px" }}
+            theme={{ "--chat-main": "#8b3a2a", "--chat-on-main": "#ffffff", "--chat-paper": "#eef1f2", "--chat-card": "#ffffff", "--chat-ink": "#1c2b3a", "--chat-line": "#c5cdd2", "--chat-radius": "4px", "--chat-font": "var(--font-sans), sans-serif", "--chat-head-font": "var(--font-display), serif" }}
           />
         </MotionProvider>
       </body>

@@ -88,7 +88,7 @@ export default function Footer() {
             aria-label={`Footer ${col.title.toLowerCase()}`}
             className={i === columns.length - 1 ? "col-span-2 md:col-span-1" : ""}
           >
-            <h3 className={headingClass}>{col.title}</h3>
+            <h2 className={headingClass}>{col.title}</h2>
             <ul className="mt-4 space-y-1">
               {col.links.map((item) => (
                 <li key={item.href}>
@@ -115,7 +115,7 @@ export default function Footer() {
 
       {/* Bottom bar. */}
       <div className="border-t border-background/10">
-        <div className="mx-auto flex max-w-content flex-col items-start justify-between gap-3 px-4 pb-20 pt-4 text-sm text-background/85 sm:flex-row sm:pb-20 sm:text-left min-[1600px]:pb-4">
+        <div className="mx-auto flex max-w-content flex-col items-start justify-between gap-3 px-4 pb-6 pt-4 text-sm text-background/85 sm:flex-row sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
@@ -131,6 +131,10 @@ export default function Footer() {
               Alectronic Solutions
             </a>
           </p>
+
+          <button type="button" data-ask className="min-h-11 text-background/85 transition-colors hover:text-background">
+            Ask a question
+          </button>
 
           {/* Back to top. */}
           <button

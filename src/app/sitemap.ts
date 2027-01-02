@@ -3,6 +3,8 @@ import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/services";
 
+export const dynamic = 'force-static';
+
 // Generated from live route data so it can never drift from the actual
 // pages/slugs the way the old hand-maintained public/sitemap.xml did.
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -25,12 +25,12 @@ export default function ProjectGallery({ images }: { images: GalleryImage[] }) {
             <button
               type="button"
               className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-lg shadow-sm focus-visible:outline-2 focus-visible:outline-accent"
-              aria-label={`View ${img.alt} full screen`}
+              aria-label={`View larger: ${img.alt}`}
               onClick={() => setLightboxIndex(i)}
             >
               <Image
                 src={img.src}
-                alt={img.alt}
+                alt=""
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"

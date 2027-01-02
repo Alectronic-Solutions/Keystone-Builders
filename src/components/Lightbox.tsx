@@ -1,9 +1,10 @@
 "use client";
 
 // Lightbox: full-screen image viewer with prev/next navigation and keyboard support.
-import { useEffect, useCallback } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import { useModal } from "@/components/useModal";
 
 type LightboxImage = { src: string; alt: string };
 
@@ -19,29 +20,27 @@ export default function Lightbox({ images, index, onClose, onPrev, onNext }: Pro
   const isOpen = index !== null;
   const image = index !== null ? images[index] : null;
 
-  const handleKey = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") onPrev();
-      if (e.key === "ArrowRight") onNext();
-    },
-    [onClose, onPrev, onNext]
-  );
+  const box = useRef<HTMLDivElement>(null);
+  useModal(box, isOpen, onClose);
 
   useEffect(() => {
     if (!isOpen) return;
-    document.addEventListener("keydown", handleKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") onPrev();
+      if (e.key === "ArrowRight") onNext();
     };
-  }, [isOpen, handleKey]);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen, onPrev, onNext]);
 
   return (
     <AnimatePresence>
       {isOpen && image && (
         <motion.div
+          ref={box}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Photo ${(index ?? 0) + 1} of ${images.length}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -56,9 +55,6 @@ export default function Lightbox({ images, index, onClose, onPrev, onNext }: Pro
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.22 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={image.alt}
             className="relative max-h-[88vh] w-full max-w-5xl"
             onClick={(e) => e.stopPropagation()}
           >
@@ -71,68 +67,41 @@ export default function Lightbox({ images, index, onClose, onPrev, onNext }: Pro
                 className="object-contain"
               />
             </div>
-            <p className="mt-3 text-center text-base text-background/85">{image.alt}</p>
-
-            {/* Prev / Next. */}
-            {images.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  aria-label="Previous image"
-                  onClick={(e) => { e.stopPropagation(); onPrev(); }}
-                  className="absolute left-0 top-1/2 -translate-x-14 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-background/10 text-background transition-colors hover:bg-accent hover:text-primary max-lg:hidden"
-                >
-                  <ChevronLeft />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next image"
-                  onClick={(e) => { e.stopPropagation(); onNext(); }}
-                  className="absolute right-0 top-1/2 translate-x-14 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-background/10 text-background transition-colors hover:bg-accent hover:text-primary max-lg:hidden"
-                >
-                  <ChevronRight />
-                </button>
-                {/* Mobile swipe buttons below image. */}
-                <div className="mt-5 flex items-center justify-center gap-4 lg:hidden">
-                  <button
-                    type="button"
-                    aria-label="Previous image"
-                    onClick={(e) => { e.stopPropagation(); onPrev(); }}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-background/10 text-background"
-                  >
-                    <ChevronLeft />
-                  </button>
-                  <span className="text-base text-background/85">
-                    {(index ?? 0) + 1} / {images.length}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Next image"
-                    onClick={(e) => { e.stopPropagation(); onNext(); }}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-background/10 text-background"
-                  >
-                    <ChevronRight />
-                  </button>
-                </div>
-              </>
-            )}
+            <p aria-hidden="true" className="mt-3 text-center text-base text-background/85">{image.alt}</p>
           </motion.div>
 
           {/* Close button. */}
           <button
             type="button"
-            aria-label="Close lightbox"
+            aria-label="Close photo"
             onClick={onClose}
             className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-background/10 text-background transition-colors hover:bg-accent hover:text-primary"
           >
             <CloseIcon />
           </button>
 
-          {/* Counter (desktop). */}
           {images.length > 1 && (
-            <span className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-base text-background/85 lg:block">
-              {(index ?? 0) + 1} / {images.length}
-            </span>
+            <>
+              <button
+                type="button"
+                aria-label="Previous photo"
+                onClick={(e) => { e.stopPropagation(); onPrev(); }}
+                className="absolute bottom-4 left-4 flex h-12 w-12 items-center justify-center rounded-full bg-background/10 text-background transition-colors hover:bg-accent hover:text-primary lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
+              >
+                <ChevronLeft />
+              </button>
+              <button
+                type="button"
+                aria-label="Next photo"
+                onClick={(e) => { e.stopPropagation(); onNext(); }}
+                className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-background/10 text-background transition-colors hover:bg-accent hover:text-primary lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
+              >
+                <ChevronRight />
+              </button>
+              <span aria-live="polite" className="absolute bottom-7 left-1/2 -translate-x-1/2 text-base text-background/85">
+                {(index ?? 0) + 1} / {images.length}
+              </span>
+            </>
           )}
         </motion.div>
       )}

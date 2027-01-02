@@ -35,7 +35,7 @@ export default function ServicesPage() {
       <section className="bg-background">
         <div className="mx-auto grid max-w-content gap-x-14 gap-y-14 px-4 py-16 md:grid-cols-2 md:py-24">
           {services.map((service, i) => (
-            <div key={service.slug} id={service.slug} className={`scroll-mt-28 ${i % 2 ? "md:mt-24" : ""}`}>
+            <div key={service.slug} id={service.slug} className={`${i % 2 ? "md:mt-24" : ""}`}>
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image src={service.image} alt={service.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
               </div>

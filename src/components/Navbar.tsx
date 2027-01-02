@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import Logo from "@/components/Logo";
 import CallbackDrawer from "@/components/CallbackDrawer";
+import { useInertBehind } from "@/components/useInertBehind";
 import { site, type NavItem } from "@/lib/site";
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
@@ -24,6 +25,7 @@ export default function Navbar() {
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
@@ -51,12 +53,18 @@ export default function Navbar() {
     };
   }, [menu]);
 
+  useInertBehind(open, () => [navRef.current]);
+
   // The mobile menu covers the page, so stop the page behind it from scrolling.
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
     document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
@@ -187,6 +195,7 @@ export default function Navbar() {
           {/* Mobile hamburger. */}
           <button
             type="button"
+            ref={menuButton}
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"

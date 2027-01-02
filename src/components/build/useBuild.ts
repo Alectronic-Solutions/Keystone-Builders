@@ -5,7 +5,7 @@
 // stylesheet shows the finished building. `start` skips ahead, so the first view is never an empty lot.
 import { useEffect, type RefObject } from "react";
 
-export function useBuild(track: RefObject<HTMLElement>, stage: RefObject<HTMLElement>, onStep?: (p: number) => void, start = 0) {
+export function useBuild(track: RefObject<HTMLElement | null>, stage: RefObject<HTMLElement | null>, onStep?: (p: number) => void, start = 0) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;

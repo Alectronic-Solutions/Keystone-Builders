@@ -22,7 +22,7 @@ const sections = [
   },
   {
     title: "How we store your information",
-    body: `Estimate request submissions are delivered to our team via email through a third-party form service (FormSubmit). We do not maintain a database of submitted contact forms. Any project records we keep are stored securely and accessible only to our staff.`,
+    body: `This is a sample website, so its forms do not send or save what you type. Any project records we keep are stored securely and accessible only to our staff.`,
   },
   {
     title: "The chat",

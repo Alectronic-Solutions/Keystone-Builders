@@ -1,10 +1,11 @@
 "use client";
 
 // CallbackDrawer: slide-in panel for quick callback requests, triggered from the navbar.
-// Demo site, so submitting closes the drawer and opens the shared thank-you modal.
-import { useState, useEffect, useCallback } from "react";
+// Sample site, so submitting closes the drawer and opens the shared thank-you window.
+import { useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import DemoSubmitModal, { fakeSubmit, type DemoSubmission } from "@/components/DemoSubmitModal";
+import { sayThanks } from "@/components/ThankYou";
+import { useModal } from "@/components/useModal";
 import { site } from "@/lib/site";
 
 type DrawerProps = {
@@ -13,40 +14,18 @@ type DrawerProps = {
 };
 
 const inputBase =
-  "min-h-12 w-full rounded-md border border-primary/20 bg-white px-3.5 text-base text-ink outline-none transition-colors placeholder:text-ink-soft/60 focus:border-accent focus:ring-2 focus:ring-accent/30";
+  "min-h-12 w-full rounded-md border border-primary/60 bg-white px-3.5 text-base text-ink outline-none transition-colors placeholder:text-ink-soft focus:border-accent focus:ring-2 focus:ring-accent/30";
 
 const labelBase = "mb-1 block text-sm font-semibold text-primary";
 
 export default function CallbackDrawer({ open, onClose }: DrawerProps) {
-  const [submitting, setSubmitting] = useState(false);
-  const [submission, setSubmission] = useState<DemoSubmission | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useModal(panel, open, onClose);
 
-  const handleKey = useCallback(
-    (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); },
-    [onClose]
-  );
-
-  useEffect(() => {
-    if (!open) return;
-    document.addEventListener("keydown", handleKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, handleKey]);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitting(true);
-    const name = await fakeSubmit(e.currentTarget);
-    setSubmitting(false);
     onClose();
-    setSubmission({
-      name,
-      message:
-        "On the live site, a Keystone Builders team member would call you back within one business day at the time you picked.",
-    });
+    sayThanks();
   };
 
   return (
@@ -68,9 +47,10 @@ export default function CallbackDrawer({ open, onClose }: DrawerProps) {
 
             {/* Drawer panel. */}
             <motion.div
+              ref={panel}
               role="dialog"
               aria-modal="true"
-              aria-label="Request a callback"
+              aria-labelledby="callback-title"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -80,7 +60,7 @@ export default function CallbackDrawer({ open, onClose }: DrawerProps) {
               {/* Header. */}
               <div className="flex items-center justify-between border-b border-primary/10 px-6 py-5">
                 <div>
-                  <p className="font-display text-lg font-bold text-primary">Request a callback</p>
+                  <h2 id="callback-title" className="font-display text-lg font-bold text-primary">Request a callback</h2>
                   <p className="mt-0.5 text-sm text-ink-soft">We call back within one business day.</p>
                 </div>
                 <button
@@ -143,11 +123,10 @@ export default function CallbackDrawer({ open, onClose }: DrawerProps) {
 
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent text-base font-semibold text-primary disabled:opacity-70"
+                    className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent text-base font-semibold text-primary"
                   >
                     <span className="relative z-[1]">
-                      {submitting ? "Sending..." : "Request callback"}
+                      Request callback
                     </span>
                   </button>
 
@@ -163,8 +142,6 @@ export default function CallbackDrawer({ open, onClose }: DrawerProps) {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <DemoSubmitModal submission={submission} onClose={() => setSubmission(null)} />
     </>
   );
 }
