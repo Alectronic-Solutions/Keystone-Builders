@@ -1,0 +1,4 @@
+.wall { --p: 1; --w: 6rem; --h: 2.03rem; position: relative; height: calc(var(--h) * 3 + 0.5rem); overflow: hidden; margin-top: 0.5rem; }
+.brick { --k: clamp(0, (var(--p) - var(--at)) * 5, 1); position: absolute; left: calc(var(--col) * var(--w)); top: calc(var(--row) * var(--h) + 0.5rem); width: calc(var(--w) + 1px); height: calc(var(--h) + 1px); background: var(--bricks) 0 calc(var(--pick) * 100% / 9) / 100% 1000%; opacity: calc(var(--k) * 4); transform: translateY(calc((1 - var(--k)) * -5rem)) rotate(calc((1 - var(--k)) * -9deg)); }
+@media (min-width: 768px) { .wall { --w: 8.5rem; --h: 2.87rem; } }
+@media (min-width: 2300px) { .wall { --w: 12rem; --h: 4rem; } }

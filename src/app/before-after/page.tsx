@@ -12,7 +12,7 @@ import { basePath, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Before and After",
   description:
-    "Drag the slider to see kitchens and bathrooms across Greater Pittsburgh before and after a Keystone Builders remodel.",
+    "Drag the slider to see kitchens and bathrooms across the Alder Bluff area before and after a Keystone Builders remodel.",
   alternates: { canonical: `${site.url}/before-after/` },
 };
 
@@ -38,17 +38,17 @@ export default function BeforeAfterPage() {
               <p className="mt-4 text-base leading-relaxed text-ink-soft md:text-lg">{project.challenge}</p>
               <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <dt className="font-semibold uppercase tracking-wider text-ink-soft">Timeline</dt>
+                  <dt className="font-semibold text-ink-soft">Timeline</dt>
                   <dd className="mt-0.5 font-display text-lg font-bold text-primary">{project.timeline}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold uppercase tracking-wider text-ink-soft">Location</dt>
+                  <dt className="font-semibold text-ink-soft">Location</dt>
                   <dd className="mt-0.5 font-display text-lg font-bold text-primary">{project.location}</dd>
                 </div>
               </dl>
               <Link
                 href={`/projects/${project.slug}`}
-                className="mt-6 inline-flex min-h-11 items-center text-base font-semibold text-accent-ink underline underline-offset-2 hover:text-primary"
+                className="mt-6 inline-flex min-h-11 items-center text-base font-semibold text-rust underline underline-offset-2 hover:text-primary"
               >
                 Read the full case study
               </Link>

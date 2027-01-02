@@ -1,37 +1,19 @@
-// ProjectCard: project image with overlay text, all inside the clipping container
-// so the scale transform on hover never bleeds through the text layer.
+// ProjectCard: a project photo with the facts underneath, not on top of it.
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group block overflow-hidden rounded-lg shadow-sm ring-1 ring-primary/5"
-    >
-      {/* Everything lives inside this one clipping div so stacking is clean. */}
-      <div className="relative aspect-[4/3] overflow-hidden">
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-        />
-        {/* Bottom-heavy gradient so text has solid contrast without killing the image. */}
-        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/50 to-transparent" />
-
-        {/* Text sits above the gradient inside the same stacking context. */}
-        <div className="absolute inset-x-0 bottom-0 p-5">
-          <h3 className="font-display text-lg font-bold leading-snug text-white">
-            {project.title}
-          </h3>
-          <p className="mt-1 text-base text-white/80">
-            {project.location} &middot; {project.category}
-          </p>
-        </div>
-      </div>
+    <Link href={`/projects/${project.slug}`} className={`group block ${wide ? "lg:grid lg:grid-cols-[2fr_1fr] lg:items-end lg:gap-10" : ""}`}>
+      <span className={`relative block overflow-hidden bg-primary/10 ${wide ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/3]"}`}>
+        <Image src={project.image} alt="" fill sizes={wide ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 768px) 50vw, 100vw"} className="object-cover" />
+      </span>
+      <span className={`block ${wide ? "mt-5 lg:mt-0" : "mt-5"}`}>
+        <span className={`block font-display font-bold leading-snug text-primary group-hover:text-rust group-hover:underline ${wide ? "text-2xl md:text-4xl md:leading-tight" : "text-2xl"}`}>{project.title}</span>
+        <span className="mt-3 block max-w-[52ch] leading-relaxed text-ink-soft">{project.summary}</span>
+        <span className="mt-4 block border-t border-primary/25 pt-3 font-semibold text-primary">{project.value} and {project.timeline}</span>
+      </span>
     </Link>
   );
 }

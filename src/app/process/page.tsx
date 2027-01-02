@@ -32,12 +32,12 @@ export default function ProcessPage() {
       />
 
       <Section tone="linen">
-        <ol className="space-y-6 md:space-y-8">
+        <ol>
           {processSteps.map((step) => (
             <Reveal as="li" key={step.number}>
-              <article className="grid gap-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-primary/10 md:grid-cols-[180px_1fr] md:p-10">
+              <article className="grid gap-6 border-t-2 border-primary py-10 md:grid-cols-[220px_1fr] md:py-14">
                 <div>
-                  <p className="font-display text-5xl font-bold leading-none text-accent">{step.number}</p>
+                  <p className="font-display text-7xl font-bold leading-none text-rust">{Number(step.number)}</p>
                   <p className="mt-3 text-sm font-semibold text-ink-soft">
                     {step.duration}
                   </p>
@@ -53,7 +53,7 @@ export default function ProcessPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 rounded-lg border-l-4 border-accent bg-background px-4 py-3 text-base text-primary">
+                  <p className="mt-6 bg-white px-4 py-3 text-base text-primary">
                     <span className="font-semibold">You receive: </span>
                     {step.deliverable}
                   </p>
@@ -67,14 +67,14 @@ export default function ProcessPage() {
       <Section tone="primary">
         <SectionHeading
           title="What you can count on every week"
-          intro="Big projects go sideways when communication slips. These three habits are built into every job."
+          intro="Three habits, on every job."
           invert
         />
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul className="mt-12 grid gap-x-12 md:grid-cols-3">
           {weekly.map((w, i) => (
-            <Reveal as="li" key={w.title} delay={i * 0.08} className="rounded-xl bg-background/5 p-6 ring-1 ring-background/10">
+            <Reveal as="li" key={w.title} delay={i * 0.08} className="border-t border-white/40 py-6">
               <h3 className="font-display text-xl font-bold text-background">{w.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-background/75">{w.body}</p>
+              <p className="mt-2 text-base leading-relaxed text-background/85">{w.body}</p>
             </Reveal>
           ))}
         </ul>

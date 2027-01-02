@@ -1,6 +1,6 @@
 // Privacy Policy: required disclosure for form data collection.
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
+import ParallaxPageHeader from "@/components/ParallaxPageHeader";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -22,11 +22,15 @@ const sections = [
   },
   {
     title: "How we store your information",
-    body: `Estimate request submissions are delivered to our team via email through a third-party form service (FormSubmit). We do not maintain a database of submitted contact forms. Any project records we keep are stored securely and accessible only to our staff.`,
+    body: `This is a sample website, so its forms do not send or save what you type. Any project records we keep are stored securely and accessible only to our staff.`,
+  },
+  {
+    title: "The chat",
+    body: `Questions you type into the chat go to an AI service so it can answer from this website. Please leave out anything private. For a price or a site visit, use the estimate form or call us.`,
   },
   {
     title: "Third-party services",
-    body: `Our typography (Playfair Display and Inter) is served from this website, so loading a page does not contact Google Fonts. The Contact and Areas We Serve pages embed a Google Maps view, and Google may log a request from your browser when that map loads. Photography on this site is sourced from Pexels, and the before-and-after renovation photos come from the Yellowstone National Park employee housing improvement project, which are in the public domain. No other third-party scripts, ad networks, or tracking services are loaded on this website.`,
+    body: `Our typography (Playfair Display and Inter) is served from this website, so loading a page does not contact Google Fonts. No page embeds a Google map. Photography on this site is sourced from Pexels, and the before-and-after renovation photos come from the Yellowstone National Park employee housing improvement project, which are in the public domain. No other third-party scripts, ad networks, or tracking services are loaded on this website.`,
   },
   {
     title: "Your rights",
@@ -41,7 +45,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader
+      <ParallaxPageHeader
         title="Privacy Policy"
         intro={`Effective date: January 1, ${new Date().getFullYear()}. This policy covers how ${site.legalName} handles information collected through this website.`}
       />

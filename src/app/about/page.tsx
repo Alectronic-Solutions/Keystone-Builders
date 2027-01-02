@@ -4,9 +4,6 @@ import Image from "next/image";
 import ParallaxPageHeader from "@/components/ParallaxPageHeader";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
-import StatStrip from "@/components/StatStrip";
-import ProcessSection from "@/components/home/ProcessSection";
-import Testimonials from "@/components/Testimonials";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 import { site, basePath } from "@/lib/site";
@@ -14,7 +11,7 @@ import { site, basePath } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Keystone Builders is a family-owned general contractor serving Greater Pittsburgh since 2009.",
+    "Keystone Builders is a family-owned general contractor serving the Alder Bluff area since 2009.",
   alternates: {
     canonical: `${site.url}/about/`,
   },
@@ -22,16 +19,16 @@ export const metadata: Metadata = {
 
 const values = [
   {
-    title: "Craftsmanship",
-    body: "We build the way we would build for our own families. Details matter, and we do not cut corners where no one is looking.",
+    title: "You see it before it is covered",
+    body: "Wiring, plumbing and framing are photographed before the drywall goes up. You keep the photos, and so does the next electrician.",
   },
   {
-    title: "Communication",
-    body: "You hear from us every week. No chasing, no guessing where your project stands.",
+    title: "A note every Friday",
+    body: "What got done, what is next, and the running total against your contract. It comes from the person running your job.",
   },
   {
-    title: "Integrity",
-    body: "We give you an honest estimate and an honest timeline, then we do what we said we would do.",
+    title: "Changes are priced first",
+    body: "If you change your mind, or we find rot behind a wall, you get a price and a new date to sign before anyone picks up a tool.",
   },
 ];
 
@@ -39,10 +36,10 @@ export default function AboutPage() {
   return (
     <>
       <ParallaxPageHeader
-        title="A Pittsburgh builder you can count on"
-        intro="Family owned since 2009, we have grown from kitchen remodels into one of the region's trusted names in custom homes and commercial construction."
+        title="One truck then, four crews now"
+        intro="Still family owned, still in Alder Bluff, and the owner still walks every job."
         image={`${basePath}/images/crew-working.jpg`}
-        imageAlt="Keystone Builders crew at work on a Pittsburgh construction site"
+        imageAlt="Keystone Builders crew at work on an Alder Bluff construction site"
       />
 
       {/* Story. */}
@@ -62,39 +59,34 @@ export default function AboutPage() {
             <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-soft md:text-lg">
               <p>
                 Keystone Builders started in {site.foundedYear} with a single
-                crew, a used truck, and a simple promise: do excellent work and
-                treat people right. Word traveled fast through {site.serviceArea}.
+                crew and a used truck, doing kitchens around {site.serviceArea}.
               </p>
               <p>
                 Today we build custom homes, additions, and commercial spaces
-                across the region. We are bigger, but the promise has not
-                changed. Every project still gets a dedicated project manager and
-                the same crews who built our reputation.
+                across the region. Each job has one project manager, and our four crews have
+                worked together for most of that time.
               </p>
               <p>
-                We are licensed, insured, and proud to call Pittsburgh home.
-                When you hire Keystone, you are hiring neighbors who plan to be
-                here for the long haul.
+                The owner lives four streets from the shop. If something we built
+                leaks, you know where to find us.
               </p>
             </div>
           </div>
         </div>
       </Section>
 
-      <StatStrip />
-
       {/* Values. */}
       <Section tone="white">
         <SectionHeading
-          title="What we stand for"
-          intro="Three principles guide every decision we make on your project."
+          title="How we run a job"
+          intro="Ask any of our crews and you should hear the same three answers."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-x-12 md:grid-cols-3">
           {values.map((value, i) => (
             <Reveal
               key={value.title}
               delay={i * 0.08}
-              className="rounded-lg bg-background p-7 shadow-sm ring-1 ring-primary/5"
+              className="border-t-2 border-primary py-7"
             >
               <h3 className="font-display text-xl font-bold text-primary">
                 {value.title}
@@ -107,27 +99,25 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <ProcessSection />
-
       {/* Credentials. */}
       <Section tone="linen">
         <SectionHeading
-          title="Licensed, insured, and accountable"
-          intro="The credentials behind every Keystone project."
+          title="The paperwork"
+          intro="Ask us for the certificates and we send them the same day."
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-x-12 sm:grid-cols-2">
           {[
             { label: "License", value: site.license },
             { label: "Insurance", value: "General Liability and Workers Comp" },
-            { label: "Service area", value: `${site.serviceArea} and Allegheny County` },
+            { label: "Service area", value: "Alder Bluff and Merrow County" },
             { label: "Warranty", value: `${site.warranty} workmanship warranty` },
           ].map((item, i) => (
             <Reveal
               key={item.label}
               delay={i * 0.06}
-              className="rounded-lg border border-primary/10 bg-white p-6"
+              className="flex flex-wrap justify-between gap-x-6 border-t border-primary/25 py-4"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">
+              <p className="text-sm font-semibold text-ink-soft">
                 {item.label}
               </p>
               <p className="mt-2 font-semibold text-primary">{item.value}</p>
@@ -136,7 +126,6 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Testimonials tone="white" />
       <CTASection />
     </>
   );

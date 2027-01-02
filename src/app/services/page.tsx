@@ -3,15 +3,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { basePath, site } from "@/lib/site";
 import ParallaxPageHeader from "@/components/ParallaxPageHeader";
-import Reveal from "@/components/Reveal";
-import Button from "@/components/Button";
+import Link from "next/link";
+import ServiceList from "@/components/ServiceList";
 import CTASection from "@/components/CTASection";
 import { services } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "New home construction, remodeling, additions, and commercial construction across Greater Pittsburgh.",
+    "New home construction, remodeling, additions, and commercial construction across the Alder Bluff area.",
   alternates: {
     canonical: `${site.url}/services/`,
   },
@@ -27,62 +27,25 @@ export default function ServicesPage() {
         imageAlt="Keystone Builders crew framing a two-story custom home"
       />
 
-      <div className="bg-background">
+      <section className="bg-white">
         <div className="mx-auto max-w-content px-4 py-16 md:py-24">
-          <div className="space-y-20 md:space-y-28">
-            {services.map((service, i) => (
-              <div
-                key={service.slug}
-                id={service.slug}
-                className="grid scroll-mt-28 items-center gap-10 lg:grid-cols-2"
-              >
-                <Reveal
-                  className={`relative aspect-[4/3] overflow-hidden rounded-lg shadow-lg ${
-                    i % 2 === 1 ? "lg:order-last" : ""
-                  }`}
-                >
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </Reveal>
-                <Reveal delay={0.1}>
-                  <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">
-                    {service.title}
-                  </h2>
-                  <p className="mt-4 text-base leading-relaxed text-ink-soft md:text-lg">
-                    {service.description}
-                  </p>
-                  <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                    {service.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-3 text-base text-ink">
-                        <span
-                          aria-hidden="true"
-                          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary"
-                        >
-                          &#10003;
-                        </span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <Button href={`/services/${service.slug}`} variant="primary">
-                      Explore {service.title.toLowerCase()}
-                    </Button>
-                    <Button href="/contact" variant="outline">
-                      Get a free estimate
-                    </Button>
-                  </div>
-                </Reveal>
-              </div>
-            ))}
-          </div>
+          <ServiceList />
         </div>
-      </div>
+      </section>
+      <section className="bg-background">
+        <div className="mx-auto grid max-w-content gap-x-14 gap-y-14 px-4 py-16 md:grid-cols-2 md:py-24">
+          {services.map((service, i) => (
+            <div key={service.slug} id={service.slug} className={`${i % 2 ? "md:mt-24" : ""}`}>
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image src={service.image} alt={service.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <h2 className="mt-6 font-display text-3xl font-bold text-primary">{service.title}</h2>
+              <p className="mt-3 leading-relaxed text-ink-soft md:text-lg">{service.description}</p>
+              <Link href={`/services/${service.slug}`} className="mt-4 inline-block font-semibold text-rust underline underline-offset-4">See how {service.title.toLowerCase()} works</Link>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <CTASection />
     </>

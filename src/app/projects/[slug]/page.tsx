@@ -1,10 +1,10 @@
 // Project case study: hero, stats bar, narrative, before/after slider on remodels, and a gallery lightbox.
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import CTASection from "@/components/CTASection";
+import ParallaxPageHeader from "@/components/ParallaxPageHeader";
 import ProjectGallery from "@/components/ProjectGallery";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import { projects, getProject } from "@/lib/projects";
@@ -14,12 +14,13 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const project = getProject(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
   if (!project) return { title: "Project not found", robots: { index: false, follow: false } };
   return {
     title: project.title,
@@ -30,8 +31,9 @@ export function generateMetadata({
   };
 }
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const project = getProject(params.slug);
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = getProject(slug);
   if (!project) notFound();
 
   const stats = [
@@ -49,41 +51,14 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      {/* Full-bleed hero. */}
-      <section className="relative isolate flex min-h-[60vh] items-end overflow-hidden">
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary/90 via-primary/40 to-primary/10" />
-        <div className="mx-auto w-full max-w-content px-4 pb-12 pt-32">
-          <Reveal>
-            <Link
-              href="/projects"
-              className="inline-flex min-h-11 items-center text-base font-semibold text-background/80 transition-colors hover:text-background"
-            >
-              &larr; All projects
-            </Link>
-            <h1 className="mt-4 max-w-3xl font-display text-[2.25rem] font-bold leading-tight text-background md:text-5xl">
-              {project.title}
-            </h1>
-            <p className="mt-3 text-base text-background/80">
-              {project.category} &middot; {project.location}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <ParallaxPageHeader title={project.title} intro={project.summary} />
 
       {/* Stats bar. */}
       <section className="border-b border-primary/10 bg-white">
         <div className="mx-auto grid max-w-content grid-cols-2 gap-x-4 gap-y-8 px-4 py-10 md:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label}>
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">
+              <p className="text-sm font-semibold text-ink-soft">
                 {stat.label}
               </p>
               <p className="mt-1 font-display text-lg font-bold text-primary sm:text-xl">{stat.value}</p>
@@ -94,12 +69,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
       <div className="bg-background">
         <div className="mx-auto max-w-content px-4 py-16 md:py-24">
-          {/* Summary. */}
-          <Reveal className="max-w-3xl">
-            <p className="font-display text-2xl leading-snug text-primary md:text-3xl">
-              {project.summary}
-            </p>
-          </Reveal>
+          <div className="relative aspect-[16/9] overflow-hidden">
+            <Image src={project.image} alt={project.imageAlt} fill priority sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" />
+          </div>
 
           {/* Narrative: challenge, solution, result. */}
           <div className="mt-12 grid gap-10 md:grid-cols-3">

@@ -3,6 +3,8 @@ import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/services";
 
+export const dynamic = 'force-static';
+
 // Generated from live route data so it can never drift from the actual
 // pages/slugs the way the old hand-maintained public/sitemap.xml did.
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
     { path: "/careers", priority: 0.4, changeFrequency: "monthly" },
     { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/accessibility", priority: 0.3, changeFrequency: "yearly" },
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map(({ path, priority, changeFrequency }) => ({
